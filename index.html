@@ -254,15 +254,15 @@
             font-size: 0.82em;
         }
 
-        .auto-save-badge {
+        .cloud-badge {
             display: inline-block;
-            background: #dcfce7;
-            color: #166534;
+            background: #dbeafe;
+            color: #1e40af;
             padding: 5px 12px;
             border-radius: 20px;
             font-size: 0.85em;
             font-weight: 700;
-            border: 1px solid #86efac;
+            border: 1px solid #93c5fd;
         }
 
         .table-responsive { overflow-x: auto; margin-top: 15px; }
@@ -371,10 +371,10 @@
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 15px;">
                 <div>
                     <h2 style="margin: 0; border: none; padding: 0;">⚖️ لوحة تحكم الأدمن</h2>
-                    <span class="auto-save-badge" id="saveStatusBadge">✔️ الحفظ التلقائي في الرابط مفعّل</span>
+                    <span class="cloud-badge" id="cloudStatusBadge">☁️ متصل بالسحابة (تظهر التعديلات لجميع الأجهزة)</span>
                 </div>
                 <div>
-                    <button class="btn btn-sm btn-gold" onclick="copyShareableUrl()">🔗 نسخ رابط الصفحة بالتعديلات</button>
+                    <button class="btn btn-sm btn-gold" onclick="saveSettingsToCloud()">💾 حفظ ونشر التعديلات للجميع</button>
                     <button class="btn btn-sm btn-secondary" onclick="resetDefaultSettings()">🔄 استعادة الافتراضي</button>
                     <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">تسجيل خروج</button>
                 </div>
@@ -389,15 +389,15 @@
                     </div>
                     <div class="form-group">
                         <label>أو وضع رابط مباشر للصورة العلوية (URL):</label>
-                        <input type="url" id="editTopBannerUrl" placeholder="https://example.com" oninput="autoSaveSettings()">
+                        <input type="url" id="editTopBannerUrl" placeholder="https://example.com" oninput="livePreview()">
                     </div>
                     <div class="form-group">
                         <label>ارتفاع الصورة العلوية: <span class="range-value" id="logoHeightVal">190px</span></label>
-                        <input type="range" id="editLogoHeight" min="80" max="350" value="190" oninput="autoSaveSettings()">
+                        <input type="range" id="editLogoHeight" min="80" max="350" value="190" oninput="livePreview()">
                     </div>
                     <div class="form-group">
                         <label>لون خلفية الشريط العلوي:</label>
-                        <input type="color" id="editHeaderBgColor" value="#1a2a44" oninput="autoSaveSettings()">
+                        <input type="color" id="editHeaderBgColor" value="#1a2a44" oninput="livePreview()">
                     </div>
                     <button type="button" class="btn btn-sm btn-danger" onclick="clearTopBannerImage()">🗑️ إزالة الصورة والعودة للنص</button>
                 </div>
@@ -406,27 +406,27 @@
                     <h3>✍️ تعديل الكتابة ونصوص الصفحة</h3>
                     <div class="form-group">
                         <label>اسم المكتب (يظهر عند عدم وجود صورة علوية):</label>
-                        <input type="text" id="editSiteTitle" oninput="autoSaveSettings()">
+                        <input type="text" id="editSiteTitle" oninput="livePreview()">
                     </div>
                     <div class="form-group">
                         <label>الوصف الترحيبي أسفل العنوان:</label>
-                        <textarea id="editSiteDesc" rows="2" oninput="autoSaveSettings()"></textarea>
+                        <textarea id="editSiteDesc" rows="2" oninput="livePreview()"></textarea>
                     </div>
                     <div class="form-group">
                         <label>عنوان نموذج الاستشارة للعميل:</label>
-                        <input type="text" id="editFormHeading" oninput="autoSaveSettings()">
+                        <input type="text" id="editFormHeading" oninput="livePreview()">
                     </div>
                     <div class="form-group">
                         <label>نص زر إرسال الاستشارة:</label>
-                        <input type="text" id="editSubmitBtnText" oninput="autoSaveSettings()">
+                        <input type="text" id="editSubmitBtnText" oninput="livePreview()">
                     </div>
                     <div class="form-group">
                         <label>رسالة التأكيد بعد إرسال الاستشارة:</label>
-                        <input type="text" id="editSuccessAlert" oninput="autoSaveSettings()">
+                        <input type="text" id="editSuccessAlert">
                     </div>
                     <div class="form-group">
                         <label>نص تذييل الصفحة (Footer):</label>
-                        <input type="text" id="editFooterText" oninput="autoSaveSettings()">
+                        <input type="text" id="editFooterText" oninput="livePreview()">
                     </div>
                 </div>
 
@@ -435,29 +435,29 @@
                     <div class="two-cols">
                         <div class="form-group">
                             <label>اللون الرئيسي:</label>
-                            <input type="color" id="editPrimaryColor" oninput="autoSaveSettings()">
+                            <input type="color" id="editPrimaryColor" oninput="livePreview()">
                         </div>
                         <div class="form-group">
                             <label>اللون الثانوي (الذهبي):</label>
-                            <input type="color" id="editSecondaryColor" oninput="autoSaveSettings()">
+                            <input type="color" id="editSecondaryColor" oninput="livePreview()">
                         </div>
                         <div class="form-group">
                             <label>لون خلفية الصفحة:</label>
-                            <input type="color" id="editBgColor" oninput="autoSaveSettings()">
+                            <input type="color" id="editBgColor" oninput="livePreview()">
                         </div>
                         <div class="form-group">
                             <label>لون البطاقات:</label>
-                            <input type="color" id="editCardBgColor" oninput="autoSaveSettings()">
+                            <input type="color" id="editCardBgColor" oninput="livePreview()">
                         </div>
                     </div>
                     <div class="form-group">
                         <label>رابط صورة خلفية الصفحة (URL):</label>
-                        <input type="url" id="editBgImageUrl" placeholder="https://..." oninput="autoSaveSettings()">
+                        <input type="url" id="editBgImageUrl" placeholder="https://..." oninput="livePreview()">
                     </div>
                     <div class="two-cols">
                         <div class="form-group">
                             <label>نوع الخط:</label>
-                            <select id="editFontFamily" onchange="autoSaveSettings()">
+                            <select id="editFontFamily" onchange="livePreview()">
                                 <option value="'Tajawal', sans-serif">تجوّل</option>
                                 <option value="'Cairo', sans-serif">كايرو</option>
                                 <option value="'Almarai', sans-serif">المراعي</option>
@@ -466,7 +466,7 @@
                         </div>
                         <div class="form-group">
                             <label>عرض الصفحة: <span class="range-value" id="widthVal">1100px</span></label>
-                            <input type="range" id="editContainerWidth" min="700" max="1400" step="10" value="1100" oninput="autoSaveSettings()">
+                            <input type="range" id="editContainerWidth" min="700" max="1400" step="10" value="1100" oninput="livePreview()">
                         </div>
                     </div>
                 </div>
@@ -475,15 +475,15 @@
                     <h3>💬 إعدادات الواتساب وحساب الأدمن</h3>
                     <div class="form-group">
                         <label>رقم واتساب المكتب المرسل:</label>
-                        <input type="text" id="editOfficeWhatsapp" dir="ltr" style="text-align: right; font-weight: bold; color: #128C7E;" oninput="autoSaveSettings()">
+                        <input type="text" id="editOfficeWhatsapp" dir="ltr" style="text-align: right; font-weight: bold; color: #128C7E;">
                     </div>
                     <div class="form-group">
                         <label>مقدمة رسالة واتساب الترحيبية:</label>
-                        <textarea id="editWaGreeting" rows="2" oninput="autoSaveSettings()"></textarea>
+                        <textarea id="editWaGreeting" rows="2"></textarea>
                     </div>
                     <div class="form-group">
                         <label>توقيع المكتب في نهاية الرسالة:</label>
-                        <input type="text" id="editWaSignature" oninput="autoSaveSettings()">
+                        <input type="text" id="editWaSignature">
                     </div>
                     <hr style="margin: 12px 0; border: 0; border-top: 1px dashed #cbd5e1;">
                     <div class="two-cols">
@@ -500,7 +500,10 @@
                 </div>
             </div>
 
-            <h3 style="color: var(--primary); margin-bottom: 10px;">📋 قائمة الاستشارات المسجلة من العملاء (<span id="totalCount">0</span>)</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="color: var(--primary); margin: 0;">📋 قائمة الاستشارات الواردة (<span id="totalCount">0</span>)</h3>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="loadCloudData()">🔄 تحديث القائمة</button>
+            </div>
             <div class="table-responsive">
                 <table>
                     <thead>
@@ -532,7 +535,7 @@
                 <span>📱 رقم المكتب المرسل:</span>
                 <span dir="ltr" id="displaySenderNumber">+966567399387</span>
             </div>
-            <input type="hidden" id="editIndex">
+            <input type="hidden" id="editKey">
             <div class="form-group">
                 <label>اسم العميل:</label>
                 <input type="text" id="editClientName">
@@ -570,6 +573,12 @@
     </div>
 
     <script>
+        // =========================================================================
+        // ضع رابط قاعدة بيانات Firebase Realtime Database الخاص بك هنا بدلاً من الرابط التجريبي
+        // مثال: "https://firebaseio.com"
+        const FIREBASE_DB_URL = "https://firebaseio.com";
+        // =========================================================================
+
         const defaultSettings = {
             topBannerImage: "",
             logoHeight: 190,
@@ -592,46 +601,53 @@
             containerWidth: 1100
         };
 
-        let adminCreds = JSON.parse(localStorage.getItem('shubaibi_admin_creds')) || {
-            username: "1091526747",
-            password: "1091526747"
-        };
+        let adminCreds = { username: "1091526747", password: "1091526747" };
+        let siteSettings = { ...defaultSettings };
+        let consultationsList = [];
 
-        let consultations = JSON.parse(localStorage.getItem('shubaibi_consultations')) || [];
-
-        // قراءة الإعدادات من الرابط (URL Hash) أولاً لضمان عمل الرابط المشارك، ثم من التخزين المحلي
-        function loadInitialSettings() {
-            try {
-                if (window.location.hash && window.location.hash.startsWith('#cfg=')) {
-                    const encoded = window.location.hash.substring(5);
-                    const decodedJson = decodeURIComponent(escape(atob(encoded)));
-                    const urlSettings = JSON.parse(decodedJson);
-                    const merged = { ...defaultSettings, ...urlSettings };
-                    localStorage.setItem('shubaibi_site_settings', JSON.stringify(merged));
-                    return merged;
-                }
-            } catch (e) {
-                console.warn("تعذر قراءة الإعدادات من الرابط:", e);
-            }
-            const saved = JSON.parse(localStorage.getItem('shubaibi_site_settings'));
-            return saved ? { ...defaultSettings, ...saved } : { ...defaultSettings };
+        function isFirebaseConfigured() {
+            return FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("your-project-id");
         }
 
-        let siteSettings = loadInitialSettings();
+        // جلب الإعدادات والبيانات من السحابة (Firebase) لتظهر موحدة على جميع الأجهزة
+        async function loadCloudData() {
+            if (!isFirebaseConfigured()) {
+                const localSet = JSON.parse(localStorage.getItem('shubaibi_site_settings'));
+                if (localSet) siteSettings = { ...defaultSettings, ...localSet };
+                const localCons = JSON.parse(localStorage.getItem('shubaibi_consultations')) || [];
+                consultationsList = localCons.map((item, idx) => ({ ...item, _key: idx }));
+                applySettingsToPage(siteSettings);
+                renderConsultationsTable();
+                const badge = document.getElementById('cloudStatusBadge');
+                if (badge) badge.innerText = "⚠️ وضع محلي: ضع رابط Firebase في الكود للمزامنة بين الأجهزة";
+                return;
+            }
 
-        // حفظ الإعدادات تلقائياً في الرابط (URL) وفي المتصفح
-        function syncSettingsToUrlAndStorage(settings) {
-            localStorage.setItem('shubaibi_site_settings', JSON.stringify(settings));
             try {
-                const jsonStr = JSON.stringify(settings);
-                const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
-                history.replaceState(null, '', '#cfg=' + encoded);
-                const badge = document.getElementById('saveStatusBadge');
-                if (badge) {
-                    badge.innerText = "✔️ تم الحفظ التلقائي في الرابط";
+                const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+                const res = await fetch(`${cleanUrl}/mks_data.json`);
+                const data = await res.json();
+
+                if (data) {
+                    if (data.settings) {
+                        siteSettings = { ...defaultSettings, ...data.settings };
+                    }
+                    if (data.adminCreds) {
+                        adminCreds = data.adminCreds;
+                    }
+                    if (data.consultations) {
+                        consultationsList = Object.keys(data.consultations).map(key => ({
+                            ...data.consultations[key],
+                            _key: key
+                        })).reverse();
+                    } else {
+                        consultationsList = [];
+                    }
                 }
-            } catch (e) {
-                console.warn("حجم الصورة كبير جداً للرابط، تم الحفظ محلياً في المتصفح.");
+                applySettingsToPage(siteSettings);
+                renderConsultationsTable();
+            } catch (err) {
+                console.error("خطأ في جلب البيانات من السحابة:", err);
             }
         }
 
@@ -709,12 +725,11 @@
             document.getElementById('newAdminPass').value = adminCreds.password;
         }
 
-        // تحديث وحفظ تلقائي فوري عند أي تعديل في لوحة الأدمن
-        function autoSaveSettings() {
+        function livePreview() {
             const bannerUrlInput = document.getElementById('editTopBannerUrl').value.trim();
             const currentBanner = bannerUrlInput ? bannerUrlInput : (siteSettings.topBannerImage || "");
 
-            siteSettings = {
+            const temp = {
                 topBannerImage: currentBanner,
                 logoHeight: document.getElementById('editLogoHeight').value,
                 headerBgColor: document.getElementById('editHeaderBgColor').value,
@@ -736,14 +751,37 @@
                 waSignature: document.getElementById('editWaSignature').value
             };
 
-            document.getElementById('logoHeightVal').innerText = siteSettings.logoHeight + 'px';
-            document.getElementById('widthVal').innerText = siteSettings.containerWidth + 'px';
-
-            applySettingsToPage(siteSettings);
-            syncSettingsToUrlAndStorage(siteSettings);
+            document.getElementById('logoHeightVal').innerText = temp.logoHeight + 'px';
+            document.getElementById('widthVal').innerText = temp.containerWidth + 'px';
+            applySettingsToPage(temp);
+            return temp;
         }
 
-        // رفع الصورة العلوية مع ضغط ذكي تلقائي لكي تُحفظ في الرابط بسلاسة
+        // حفظ التعديلات والصورة العلوية في السحابة لتظهر لجميع الأجهزة فوراً
+        async function saveSettingsToCloud() {
+            siteSettings = livePreview();
+            localStorage.setItem('shubaibi_site_settings', JSON.stringify(siteSettings));
+
+            if (!isFirebaseConfigured()) {
+                alert('⚠️ تم الحفظ محلياً فقط. لكي تظهر التعديلات لجميع الأجهزة على GitHub، ضع رابط Firebase في الكود.');
+                return;
+            }
+
+            try {
+                const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+                const res = await fetch(`${cleanUrl}/mks_data/settings.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(siteSettings)
+                });
+                if (res.ok) {
+                    alert('✅ تم نشر التعديلات والصورة العلوية على السحابة! ستظهر الآن لجميع الأجهزة التي تفتح الرابط.');
+                }
+            } catch (err) {
+                alert('❌ حدث خطأ أثناء الحفظ السحابي.');
+            }
+        }
+
         function uploadTopBannerImage(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -752,17 +790,17 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const maxWidth = 800;
+                    const maxWidth = 1000;
                     const scale = img.width > maxWidth ? maxWidth / img.width : 1;
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-                    siteSettings.topBannerImage = canvas.toDataURL('image/webp', 0.78);
+                    siteSettings.topBannerImage = canvas.toDataURL('image/webp', 0.82);
                     document.getElementById('editTopBannerUrl').value = '';
                     applySettingsToPage(siteSettings);
-                    syncSettingsToUrlAndStorage(siteSettings);
+                    saveSettingsToCloud();
                 };
                 img.src = e.target.result;
             };
@@ -773,26 +811,20 @@
             siteSettings.topBannerImage = '';
             document.getElementById('editTopBannerUrl').value = '';
             applySettingsToPage(siteSettings);
-            syncSettingsToUrlAndStorage(siteSettings);
+            saveSettingsToCloud();
         }
 
-        function copyShareableUrl() {
-            navigator.clipboard.writeText(window.location.href).then(() => {
-                alert('✅ تم نسخ رابط الصفحة متضمناً الصورة العلوية وكافة تعديلاتك! يمكنك مشاركته الآن.');
-            });
-        }
-
-        function resetDefaultSettings() {
+        async function resetDefaultSettings() {
             if (confirm('هل تريد استعادة جميع الإعدادات الافتراضية؟')) {
                 siteSettings = { ...defaultSettings };
-                history.replaceState(null, '', window.location.pathname);
-                localStorage.setItem('shubaibi_site_settings', JSON.stringify(siteSettings));
                 applySettingsToPage(siteSettings);
                 populateAdminInputs();
+                await saveSettingsToCloud();
             }
         }
 
-        applySettingsToPage(siteSettings);
+        // تحميل البيانات السحابية فور فتح الصفحة
+        loadCloudData();
 
         function showSection(sectionId, btn) {
             document.getElementById('clientSection').style.display = 'none';
@@ -803,7 +835,8 @@
             document.getElementById(sectionId).style.display = 'block';
         }
 
-        function submitConsultation(e) {
+        // إرسال استشارة العميل إلى السحابة
+        async function submitConsultation(e) {
             e.preventDefault();
             const name = document.getElementById('clientName').value.trim();
             const phone = document.getElementById('clientPhone').value.trim();
@@ -811,8 +844,22 @@
             const now = new Date();
             const dateStr = now.toLocaleDateString('ar-SA') + ' - ' + now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
 
-            consultations.unshift({ name, phone, topic, date: dateStr, status: 'قيد المراجعة', note: '', waSent: false });
-            localStorage.setItem('shubaibi_consultations', JSON.stringify(consultations));
+            const newEntry = { name, phone, topic, date: dateStr, status: 'قيد المراجعة', note: '', waSent: false };
+
+            if (isFirebaseConfigured()) {
+                const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+                await fetch(`${cleanUrl}/mks_data/consultations.json`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newEntry)
+                });
+                await loadCloudData();
+            } else {
+                const localCons = JSON.parse(localStorage.getItem('shubaibi_consultations')) || [];
+                localCons.unshift(newEntry);
+                localStorage.setItem('shubaibi_consultations', JSON.stringify(localCons));
+                await loadCloudData();
+            }
 
             e.target.reset();
             const msg = document.getElementById('successMsg');
@@ -831,18 +878,26 @@
                 document.getElementById('mainTabs').style.display = 'none';
                 showSection('adminDashboard', null);
                 populateAdminInputs();
-                renderConsultationsTable();
+                loadCloudData();
             } else {
                 alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة!');
             }
         }
 
-        function updateAdminCredentials() {
+        async function updateAdminCredentials() {
             const newUser = document.getElementById('newAdminUser').value.trim();
             const newPass = document.getElementById('newAdminPass').value.trim();
             if (!newUser || !newPass) return alert('⚠️ يرجى عدم ترك الحقول فارغة.');
             adminCreds = { username: newUser, password: newPass };
-            localStorage.setItem('shubaibi_admin_creds', JSON.stringify(adminCreds));
+
+            if (isFirebaseConfigured()) {
+                const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+                await fetch(`${cleanUrl}/mks_data/adminCreds.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(adminCreds)
+                });
+            }
             alert('✅ تم تحديث بيانات دخول الأدمن بنجاح!');
         }
 
@@ -870,15 +925,15 @@
 
         function renderConsultationsTable() {
             const tbody = document.getElementById('consultationsTableBody');
-            document.getElementById('totalCount').innerText = consultations.length;
+            document.getElementById('totalCount').innerText = consultationsList.length;
             tbody.innerHTML = '';
 
-            if (consultations.length === 0) {
+            if (consultationsList.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:#777;">لا توجد استشارات مسجلة حتى الآن.</td></tr>';
                 return;
             }
 
-            consultations.forEach((item, index) => {
+            consultationsList.forEach((item, index) => {
                 const badgeClass = item.status === 'تم الرد والتواصل' ? 'badge-done' : 'badge-new';
                 const noteText = item.note ? `<div style="margin-top:6px; font-size:0.85em; color:#1e293b; background:#f1f5f9; padding:6px; border-radius:6px;"><strong>الرد:</strong> ${item.note}</div>` : '';
                 const waBadge = item.waSent ? `<div style="margin-top:4px; font-size:0.8em; color:#128C7E; font-weight:700;">✔️ تم الإرسال عبر واتساب</div>` : '';
@@ -893,24 +948,31 @@
                         <td style="font-size: 0.85em;">${item.date}</td>
                         <td><span class="badge ${badgeClass}">${item.status}</span>${waBadge}${noteText}</td>
                         <td>
-                            <button class="btn btn-sm btn-edit" onclick="openEditModal(${index})">💬 رد / تعديل</button>
-                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa" onclick="markWaSent(${index})">📱 واتساب</a>
-                            <button class="btn btn-sm btn-danger" onclick="deleteConsultation(${index})">🗑️ حذف</button>
+                            <button class="btn btn-sm btn-edit" onclick="openEditModal('${item._key}')">💬 رد / تعديل</button>
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa" onclick="markWaSent('${item._key}')">📱 واتساب</a>
+                            <button class="btn btn-sm btn-danger" onclick="deleteConsultation('${item._key}')">🗑️ حذف</button>
                         </td>
                     </tr>
                 `;
             });
         }
 
-        function markWaSent(index) {
-            consultations[index].waSent = true;
-            localStorage.setItem('shubaibi_consultations', JSON.stringify(consultations));
-            setTimeout(renderConsultationsTable, 500);
+        async function markWaSent(key) {
+            if (isFirebaseConfigured()) {
+                const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+                await fetch(`${cleanUrl}/mks_data/consultations/${key}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ waSent: true })
+                });
+                await loadCloudData();
+            }
         }
 
-        function openEditModal(index) {
-            const item = consultations[index];
-            document.getElementById('editIndex').value = index;
+        function openEditModal(key) {
+            const item = consultationsList.find(c => String(c._key) === String(key));
+            if (!item) return;
+            document.getElementById('editKey').value = key;
             document.getElementById('editClientName').value = item.name;
             document.getElementById('editClientPhone').value = item.phone;
             document.getElementById('editClientTopic').value = item.topic;
@@ -923,8 +985,8 @@
 
         function closeModal() { document.getElementById('editModal').style.display = 'none'; }
 
-        function saveAndSendWhatsApp() {
-            const index = document.getElementById('editIndex').value;
+        async function saveAndSendWhatsApp() {
+            const key = document.getElementById('editKey').value;
             const clientName = document.getElementById('editClientName').value.trim();
             const clientPhone = document.getElementById('editClientPhone').value.trim();
             const clientTopic = document.getElementById('editClientTopic').value.trim();
@@ -934,23 +996,39 @@
 
             if (shouldSendWa && !replyNote) return alert('⚠️ يرجى كتابة نص الرد القانوني أولاً.');
 
-            consultations[index] = { ...consultations[index], name: clientName, phone: clientPhone, topic: clientTopic, status, note: replyNote };
+            const updatedFields = {
+                name: clientName,
+                phone: clientPhone,
+                topic: clientTopic,
+                status: status,
+                note: replyNote,
+                waSent: shouldSendWa ? true : false
+            };
+
+            if (isFirebaseConfigured()) {
+                const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+                await fetch(`${cleanUrl}/mks_data/consultations/${key}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedFields)
+                });
+                await loadCloudData();
+            }
 
             if (shouldSendWa) {
-                consultations[index].waSent = true;
                 window.open(getWhatsAppLink(clientPhone, buildWhatsAppMessage(clientName, clientTopic, replyNote)), '_blank');
             }
 
-            localStorage.setItem('shubaibi_consultations', JSON.stringify(consultations));
             closeModal();
-            renderConsultationsTable();
         }
 
-        function deleteConsultation(index) {
-            if (confirm('هل أنت متأكد من حذف هذه الاستشارة نهائياً؟')) {
-                consultations.splice(index, 1);
-                localStorage.setItem('shubaibi_consultations', JSON.stringify(consultations));
-                renderConsultationsTable();
+        async function deleteConsultation(key) {
+            if (confirm('هل أنت متأكد من حذف هذه الاستشارة نهائياً من السحابة؟')) {
+                if (isFirebaseConfigured()) {
+                    const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, "");
+                    await fetch(`${cleanUrl}/mks_data/consultations/${key}.json`, { method: 'DELETE' });
+                    await loadCloudData();
+                }
             }
         }
     </script>
