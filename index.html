@@ -3,365 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مكتب محمد الشبيبي للاستشارات القانونية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Cairo:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <title>الصفحة تحت الصيانة</title>
+    <!-- خط تجوال العربي من جوجل -->
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        :root {
-            --primary: #1a2a44;
-            --secondary: #c59b27;
-            --header-bg: #1a2a44;
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #2c3e50;
-            --font-family: 'Tajawal', sans-serif;
-            --logo-height: 200px;
-            --logo-fit: contain;
-            --title-size: 32px;
-            --body-size: 16px;
-            --container-width: 1120px;
-            --card-radius: 12px;
-            --bg-overlay-opacity: 0.88;
-            --danger: #d9534f;
-            --success: #28a745;
-            --whatsapp-dark: #128C7E;
-        }
-
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: var(--font-family);
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--text-color);
-            font-size: var(--body-size);
-            line-height: 1.6;
-            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            height: 100vh;
             display: flex;
-            flex-direction: column;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        .page-wrapper {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background-color: rgba(244, 246, 249, var(--bg-overlay-opacity));
-            transition: background-color 0.3s ease;
-        }
-
-        /* ترويسة الصفحة */
-        header {
-            background-color: var(--header-bg);
-            color: #fff;
-            width: 100%;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            border-bottom: 4px solid var(--secondary);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            position: relative;
-            overflow: hidden;
-            transition: background-color 0.3s ease;
-        }
-
-        .header-text-box {
-            padding: 28px 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header-text-box h1 {
-            font-size: var(--title-size);
-            font-weight: 800;
-            color: var(--secondary);
-            margin-bottom: 8px;
-        }
-
-        .header-text-box p {
-            font-size: 1.05em;
-            color: #e2e8f0;
-            max-width: 750px;
-            margin: 0 auto;
-        }
-
-        .header-image-box {
-            display: none;
-            width: 100%;
-            line-height: 0;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header-logo-img {
-            width: 100%;
-            max-width: 1350px;
-            height: var(--logo-height);
-            object-fit: var(--logo-fit);
-            display: block;
-            margin: 0 auto;
-        }
-
-        .header-graphics {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0.1;
-            background-image: radial-gradient(var(--secondary) 1.5px, transparent 1.5px);
-            background-size: 35px 35px;
+            padding: 20px;
         }
 
         .container {
-            max-width: var(--container-width);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px 30px;
+            max-width: 550px;
             width: 100%;
-            margin: 30px auto;
-            padding: 0 20px;
-            flex: 1;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
         }
 
-        /* التبويبات */
-        .tabs {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .tab-btn {
-            padding: 12px 28px;
-            border: 2px solid var(--primary);
-            background: var(--card-bg);
-            color: var(--primary);
-            font-size: 1em;
-            font-weight: 700;
-            border-radius: var(--card-radius);
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .tab-btn.active {
-            background: var(--primary);
-            color: var(--secondary);
-        }
-
-        /* البطاقات */
-        .card {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: var(--card-radius);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-            border-top: 4px solid var(--primary);
-        }
-
-        .card h2 {
-            color: var(--primary);
+        .icon {
+            font-size: 70px;
             margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
-            font-size: 1.45em;
-        }
-
-        /* النماذج */
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        label {
-            display: block;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--primary);
-            font-size: 0.94em;
-        }
-
-        input, textarea, select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 1em;
-            color: var(--text-color);
-            background: #fff;
-            transition: 0.3s;
-        }
-
-        input[type="color"] {
-            height: 44px;
-            padding: 4px;
-            cursor: pointer;
-        }
-
-        input[type="range"] {
-            padding: 0;
-            cursor: pointer;
-        }
-
-        input[type="checkbox"] {
-            width: auto;
-            margin-left: 8px;
-            transform: scale(1.2);
-        }
-
-        input:focus, textarea:focus, select:focus {
-            outline: none;
-            border-color: var(--secondary);
-            box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.2);
-        }
-
-        .btn {
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 13px 25px;
-            font-size: 1.05em;
-            font-weight: 700;
-            border-radius: 8px;
-            cursor: pointer;
-            width: 100%;
-            transition: 0.3s;
-        }
-
-        .btn:hover { opacity: 0.92; }
-        .btn-gold { background: var(--secondary); color: #1a2a44; }
-        .btn-wa { background: var(--whatsapp-dark); color: #fff; }
-        .btn-wa:hover { background: #0e6f63; }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 0.85em;
-            width: auto;
-            margin: 2px;
             display: inline-block;
-            text-decoration: none;
+            animation: spin 4s linear infinite;
         }
 
-        .btn-danger { background: var(--danger); color: #fff; }
-        .btn-edit { background: #0284c7; color: #fff; }
-        .btn-secondary { background: #64748b; color: #fff; }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
 
-        /* شبكة إعدادات الأدمن */
-        .admin-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 20px;
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            line-height: 1.8;
             margin-bottom: 30px;
         }
 
-        .admin-section {
-            padding: 20px;
-            background: #f8fafc;
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #334155;
             border-radius: 10px;
-            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            margin-bottom: 20px;
         }
 
-        .admin-section h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--secondary);
-            font-size: 1.12em;
+        .progress {
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            border-radius: 10px;
+            animation: pulse 2s infinite;
         }
 
-        /* صندوق معاينة الصورة العلوية داخل لوحة الأدمن */
-        .admin-banner-preview {
-            background: #eef2f6;
-            border: 2px dashed #94a3b8;
-            border-radius: 8px;
-            padding: 10px;
-            text-align: center;
-            margin-bottom: 14px;
-            min-height: 95px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
         }
 
-        .admin-banner-preview img {
-            max-width: 100%;
-            max-height: 110px;
-            object-fit: contain;
-            border-radius: 6px;
+        .footer-note {
+            font-size: 0.9rem;
+            color: #94a3b8;
         }
+    </style>
+</head>
+<body>
 
-        .two-cols {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
+    <div class="container">
+        <div class="icon">⚙️</div>
+        <h1>الصفحة تحت الصيانة</h1>
+        <p>نقوم حالياً بإجراء بعض التحديثات والتحسينات لتقديم تجربة أفضل لكم.<br>سنعود للعمل قريباً جداً، شكراً لتفهمكم!</p>
+        
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        
+        <div class="footer-note">نعمل على التطوير المستمر ✨</div>
+    </div>
 
-        .range-value {
-            float: left;
-            font-weight: 800;
-            color: #fff;
-            background: var(--primary);
-            padding: 1px 8px;
-            border-radius: 12px;
-            font-size: 0.82em;
-        }
-
-        /* الجدول */
-        .table-responsive {
-            overflow-x: auto;
-            margin-top: 15px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-
-        th, td {
-            padding: 12px;
-            border: 1px solid #e2e8f0;
-            text-align: right;
-            vertical-align: top;
-        }
-
-        th {
-            background: var(--primary);
-            color: #fff;
-        }
-
-        tr:nth-child(even) { background: #f8fafc; }
-
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: 700;
-        }
-
-        .badge-new { background: #fef3c7; color: #92400e; }
-        .badge-done { background: #d1fae5; color: #065f46; }
-
-        /* نافذة التعديل المنبثقة */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.65);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            z-index: 1000;
-        }
-
-        .modal-content {
-            background: #fff;
-            padding: 25px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 550px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .wa-box {
-            background: #ecfdf5;
+</body>
+</html>
