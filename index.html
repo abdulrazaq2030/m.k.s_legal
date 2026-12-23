@@ -7,58 +7,106 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --primary: #1a2a44;      /* اللون الرئيسي */
-            --secondary: #c59b27;    /* اللون الثانوي الذهبي */
-            --bg-light: #f4f6f9;
-            --text-dark: #2c3e50;
+            --primary: #1a2a44;
+            --secondary: #c59b27;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --font-family: 'Tajawal', sans-serif;
+            --title-size: 32px;
+            --body-size: 16px;
+            --container-width: 1050px;
+            --card-radius: 12px;
+            --bg-overlay-opacity: 0.85;
             --danger: #d9534f;
             --success: #28a745;
-            --whatsapp: #25D366;
-            --whatsapp-dark: #128C7E;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Tajawal', sans-serif;
+            font-family: var(--font-family);
         }
 
         body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
+            background-color: var(--bg-color);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-color);
+            font-size: var(--body-size);
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .page-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(244, 246, 249, var(--bg-overlay-opacity));
+            transition: background-color 0.3s ease;
         }
 
         /* الترويسة */
         header {
             background: linear-gradient(135deg, var(--primary), #0f1929);
             color: #fff;
-            padding: 28px 20px;
+            padding: 32px 20px;
             text-align: center;
             border-bottom: 4px solid var(--secondary);
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
         }
 
+        /* الرسومات والزخارف الهندسية في الترويسة */
+        .header-graphics {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.14;
+            background-image: radial-gradient(var(--secondary) 1.5px, transparent 1.5px), radial-gradient(var(--secondary) 1.5px, transparent 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .header-graphic-shape {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .shape-right { top: -60px; right: -40px; }
+        .shape-left { bottom: -70px; left: -30px; width: 220px; height: 220px; }
+
         header h1 {
-            font-size: 2rem;
+            font-size: var(--title-size);
             font-weight: 800;
             color: var(--secondary);
             margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
 
         header p {
-            font-size: 1.05rem;
+            font-size: 1.05em;
             color: #e2e8f0;
-            max-width: 750px;
+            max-width: 780px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
         .container {
-            max-width: 1150px;
+            max-width: var(--container-width);
             width: 100%;
             margin: 30px auto;
             padding: 0 20px;
@@ -76,11 +124,11 @@
         .tab-btn {
             padding: 12px 28px;
             border: 2px solid var(--primary);
-            background: #fff;
+            background: var(--card-bg);
             color: var(--primary);
-            font-size: 1rem;
+            font-size: 1em;
             font-weight: 700;
-            border-radius: 8px;
+            border-radius: var(--card-radius);
             cursor: pointer;
             transition: 0.3s;
         }
@@ -92,9 +140,9 @@
 
         /* البطاقات */
         .card {
-            background: #fff;
+            background: var(--card-bg);
             padding: 30px;
-            border-radius: 12px;
+            border-radius: var(--card-radius);
             box-shadow: 0 6px 20px rgba(0,0,0,0.08);
             border-top: 4px solid var(--primary);
         }
@@ -104,6 +152,7 @@
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 1px solid #eee;
+            font-size: 1.45em;
         }
 
         /* النماذج */
@@ -116,6 +165,7 @@
             font-weight: 700;
             margin-bottom: 6px;
             color: var(--primary);
+            font-size: 0.95em;
         }
 
         input, textarea, select {
@@ -123,20 +173,21 @@
             padding: 11px 12px;
             border: 1.5px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 1em;
+            color: var(--text-color);
+            background: #fff;
             transition: 0.3s;
         }
 
         input[type="color"] {
-            height: 45px;
+            height: 44px;
             padding: 4px;
             cursor: pointer;
         }
 
-        input[type="checkbox"] {
-            width: auto;
-            margin-left: 8px;
-            transform: scale(1.2);
+        input[type="range"] {
+            padding: 0;
+            cursor: pointer;
         }
 
         input:focus, textarea:focus, select:focus {
@@ -150,7 +201,7 @@
             color: #fff;
             border: none;
             padding: 13px 25px;
-            font-size: 1.05rem;
+            font-size: 1.05em;
             font-weight: 700;
             border-radius: 8px;
             cursor: pointer;
@@ -160,16 +211,13 @@
 
         .btn:hover { opacity: 0.92; }
         .btn-gold { background: var(--secondary); color: #1a2a44; }
-        .btn-wa { background: var(--whatsapp-dark); color: #fff; }
-        .btn-wa:hover { background: #0e6f63; }
 
         .btn-sm {
             padding: 6px 11px;
-            font-size: 0.85rem;
+            font-size: 0.85em;
             width: auto;
             margin: 2px;
             display: inline-block;
-            text-decoration: none;
         }
 
         .btn-danger { background: var(--danger); color: #fff; }
@@ -179,7 +227,7 @@
         /* شبكة إعدادات الأدمن */
         .admin-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
             gap: 20px;
             margin-bottom: 30px;
         }
@@ -196,7 +244,23 @@
             margin-bottom: 15px;
             padding-bottom: 8px;
             border-bottom: 2px solid var(--secondary);
-            font-size: 1.12rem;
+            font-size: 1.12em;
+        }
+
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .range-value {
+            float: left;
+            font-weight: 800;
+            color: var(--secondary);
+            background: var(--primary);
+            padding: 1px 8px;
+            border-radius: 12px;
+            font-size: 0.82em;
         }
 
         /* الجدول */
@@ -229,7 +293,7 @@
             display: inline-block;
             padding: 4px 10px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.85em;
             font-weight: 700;
         }
 
@@ -253,31 +317,10 @@
             padding: 25px;
             border-radius: 12px;
             width: 100%;
-            max-width: 550px;
+            max-width: 520px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-            max-height: 92vh;
+            max-height: 90vh;
             overflow-y: auto;
-        }
-
-        .wa-box {
-            background: #ecfdf5;
-            border: 1.5px solid #6ee7b7;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .sender-info-tag {
-            background: #e0f2fe;
-            color: #0369a1;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
 
         .alert-success {
@@ -297,15 +340,21 @@
             padding: 18px;
             margin-top: 40px;
             border-top: 3px solid var(--secondary);
-            font-size: 0.95rem;
+            font-size: 0.95em;
         }
     </style>
 </head>
 <body>
 
+<div class="page-wrapper" id="pageWrapper">
     <!-- الترويسة -->
     <header>
-        <h1 id="siteTitle">⚖️ مكتب محمد الشبيبي للاستشارات القانونية والمحاماة</h1>
+        <div id="headerGraphicsContainer">
+            <div class="header-graphics"></div>
+            <div class="header-graphic-shape shape-right"></div>
+            <div class="header-graphic-shape shape-left"></div>
+        </div>
+        <h1><span id="siteIconDisplay">⚖️</span> <span id="siteTitle">مكتب محمد الشبيبي للاستشارات القانونية والمحاماة</span></h1>
         <p id="siteDesc">نقدم لكم استشارات قانونية دقيقة وموثوقة على يد نخبة من المحامين والمستشارين المرخصين</p>
     </header>
 
@@ -318,7 +367,7 @@
 
         <!-- 1. قسم العميل (تسجيل استشارة) -->
         <div id="clientSection" class="card">
-            <h2 id="formHeading">📝 نموذج طلب استشارة قانونية</h2>
+            <h2><span id="formIconDisplay">📝</span> <span id="formHeading">نموذج طلب استشارة قانونية</span></h2>
             <div id="successMsg" class="alert-success"></div>
             <form onsubmit="submitConsultation(event)">
                 <div class="form-group">
@@ -326,7 +375,7 @@
                     <input type="text" id="clientName" placeholder="أدخل اسمك الثلاثي" required>
                 </div>
                 <div class="form-group">
-                    <label>رقم الجوال (واتساب):</label>
+                    <label>رقم الجوال:</label>
                     <input type="tel" id="clientPhone" placeholder="مثال: 05XXXXXXXX" required>
                 </div>
                 <div class="form-group">
@@ -356,101 +405,155 @@
         <!-- 3. لوحة تحكم الأدمن الكاملة -->
         <div id="adminDashboard" class="card" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 15px;">
-                <h2 style="margin: 0; border: none; padding: 0;">⚖️ لوحة تحكم الأدمن الشاملة</h2>
+                <h2 style="margin: 0; border: none; padding: 0;">⚙️ لوحة تحكم الأدمن الشاملة</h2>
                 <div>
-                    <button class="btn btn-sm btn-secondary" onclick="resetDefaultSettings()">🔄 استعادة الإعدادات الافتراضية</button>
+                    <button class="btn btn-sm btn-gold" onclick="saveAllSettings()">💾 حفظ كافة التعديلات</button>
+                    <button class="btn btn-sm btn-secondary" onclick="resetDefaultSettings()">🔄 استعادة الافتراضي</button>
                     <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">تسجيل خروج</button>
                 </div>
             </div>
 
             <div class="admin-grid">
-                <!-- تعديل النصوص ومحتوى الصفحة -->
+                <!-- 1. تعديل الكتابة ونصوص الصفحة -->
                 <div class="admin-section">
-                    <h3>📝 تعديل محتوى ونصوص الصفحة</h3>
+                    <h3>✍️ تعديل الكتابة ونصوص الصفحة</h3>
                     <div class="form-group">
-                        <label>اسم المكتب / عنوان الصفحة الرئيسي:</label>
-                        <input type="text" id="editSiteTitle">
+                        <label>اسم المكتب / العنوان الرئيسي:</label>
+                        <input type="text" id="editSiteTitle" oninput="livePreview()">
                     </div>
                     <div class="form-group">
-                        <label>الوصف الترحيبي أسفل العنوان:</label>
-                        <textarea id="editSiteDesc" rows="2"></textarea>
+                        <label>النص الترحيبي أسفل العنوان:</label>
+                        <textarea id="editSiteDesc" rows="2" oninput="livePreview()"></textarea>
                     </div>
                     <div class="form-group">
-                        <label>عنوان نموذج الاستشارة للعميل:</label>
-                        <input type="text" id="editFormHeading">
+                        <label>عنوان نموذج الاستشارة:</label>
+                        <input type="text" id="editFormHeading" oninput="livePreview()">
                     </div>
                     <div class="form-group">
-                        <label>نص زر إرسال الاستشارة:</label>
-                        <input type="text" id="editSubmitBtnText">
+                        <label>نص زر الإرسال:</label>
+                        <input type="text" id="editSubmitBtnText" oninput="livePreview()">
                     </div>
                     <div class="form-group">
-                        <label>رسالة التأكيد بعد إرسال الاستشارة:</label>
+                        <label>رسالة التأكيد بعد إرسال العميل:</label>
                         <input type="text" id="editSuccessAlert">
                     </div>
                     <div class="form-group">
                         <label>نص تذييل الصفحة (Footer):</label>
-                        <input type="text" id="editFooterText">
-                    </div>
-                    <button class="btn btn-gold" onclick="saveSiteSettings()">💾 حفظ تعديلات المحتوى</button>
-                </div>
-
-                <!-- إعدادات قالب رسالة واتساب والربط التلقائي -->
-                <div style="display: flex; flex-direction: column; gap: 20px;">
-                    <div class="admin-section">
-                        <h3>💬 إعدادات الإرسال عبر واتساب (+966567399387)</h3>
-                        <div class="form-group">
-                            <label>رقم واتساب المكتب المرسل:</label>
-                            <input type="text" id="editOfficeWhatsapp" dir="ltr" style="text-align: right; font-weight: bold; color: #128C7E;">
-                        </div>
-                        <div class="form-group">
-                            <label>مقدمة رسالة واتساب الترحيبية للعميل:</label>
-                            <textarea id="editWaGreeting" rows="2"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <label>توقيع المكتب في نهاية رسالة واتساب:</label>
-                            <input type="text" id="editWaSignature">
-                        </div>
-
-                        <hr style="margin: 12px 0; border: 0; border-top: 1px dashed #cbd5e1;">
-                        <p style="font-size: 0.85rem; color: #475569; margin-bottom: 8px;">
-                            <strong>اختياري (للإرسال الصامت بدون فتح نافذة واتساب):</strong> اربط حسابك في UltraMsg:
-                        </p>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                            <div class="form-group">
-                                <label style="font-size: 0.85rem;">Instance ID:</label>
-                                <input type="text" id="waInstanceId" placeholder="instance12345">
-                            </div>
-                            <div class="form-group">
-                                <label style="font-size: 0.85rem;">Token:</label>
-                                <input type="password" id="waApiToken" placeholder="مفتاح التوكن">
-                            </div>
-                        </div>
-
-                        <button class="btn btn-wa" onclick="saveSiteSettings()">💾 حفظ إعدادات الواتساب</button>
-                    </div>
-
-                    <div class="admin-section">
-                        <h3>🎨 تخصيص ألوان الموقع</h3>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                            <div class="form-group">
-                                <label>اللون الرئيسي:</label>
-                                <input type="color" id="editPrimaryColor">
-                            </div>
-                            <div class="form-group">
-                                <label>اللون الثانوي (الذهبي):</label>
-                                <input type="color" id="editSecondaryColor">
-                            </div>
-                        </div>
-                        <button class="btn btn-gold" onclick="saveSiteSettings()">🎨 تطبيق وحفظ الألوان</button>
+                        <input type="text" id="editFooterText" oninput="livePreview()">
                     </div>
                 </div>
 
-                <!-- تغيير اسم المستخدم وكلمة مرور الأدمن -->
+                <!-- 2. تعديل ألوان الصفحة -->
                 <div class="admin-section">
-                    <h3>🔐 إعدادات حساب الأدمن (تغيير الدخول)</h3>
-                    <p style="font-size: 0.9rem; color: #475569; margin-bottom: 12px;">
-                        يمكنك تغيير اسم المستخدم وكلمة المرور الخاصة بدخولك للوحة الإدارة من هنا:
-                    </p>
+                    <h3>🎨 ألوان الصفحة والعناصر</h3>
+                    <div class="two-cols">
+                        <div class="form-group">
+                            <label>اللون الرئيسي (الترويسة والأزرار):</label>
+                            <input type="color" id="editPrimaryColor" oninput="livePreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>اللون الثانوي (الذهبي والإطارات):</label>
+                            <input type="color" id="editSecondaryColor" oninput="livePreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>لون خلفية الصفحة:</label>
+                            <input type="color" id="editBgColor" oninput="livePreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>لون خلفية البطاقات:</label>
+                            <input type="color" id="editCardBgColor" oninput="livePreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>لون الكتابة والنصوص:</label>
+                            <input type="color" id="editTextColor" oninput="livePreview()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. تعديل خلفية الصفحة -->
+                <div class="admin-section">
+                    <h3>🖼️ خلفية الصفحة</h3>
+                    <div class="form-group">
+                        <label>رابط صورة خلفية (URL):</label>
+                        <input type="url" id="editBgImageUrl" placeholder="https://example.com" oninput="livePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>أو اختر صورة خلفية من جهازك:</label>
+                        <input type="file" accept="image/*" onchange="uploadBackgroundImage(event)">
+                    </div>
+                    <div class="form-group">
+                        <label>شفافية طبقة التعتيم فوق الصورة: <span class="range-value" id="opacityVal">85%</span></label>
+                        <input type="range" id="editBgOpacity" min="0" max="100" value="85" oninput="livePreview()">
+                    </div>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="clearBackgroundImage()">🗑️ إزالة صورة الخلفية</button>
+                </div>
+
+                <!-- 4. أحجام الصفحة والخطوط والكتابة -->
+                <div class="admin-section">
+                    <h3>📐 أحجام الصفحة والكتابة والخطوط</h3>
+                    <div class="form-group">
+                        <label>نوع الخط العربي:</label>
+                        <select id="editFontFamily" onchange="livePreview()">
+                            <option value="'Tajawal', sans-serif">خط تجوّل (Tajawal)</option>
+                            <option value="'Cairo', sans-serif">خط كايرو (Cairo)</option>
+                            <option value="'Almarai', sans-serif">خط المراعي (Almarai)</option>
+                            <option value="'Amiri', serif">خط أميري الكلاسيكي (Amiri)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>حجم خط العنوان الرئيسي: <span class="range-value" id="titleSizeVal">32px</span></label>
+                        <input type="range" id="editTitleSize" min="20" max="52" value="32" oninput="livePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>حجم خط الكتابة العام: <span class="range-value" id="bodySizeVal">16px</span></label>
+                        <input type="range" id="editBodySize" min="13" max="24" value="16" oninput="livePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>عرض محتوى الصفحة (حجم الصفحة): <span class="range-value" id="widthVal">1050px</span></label>
+                        <input type="range" id="editContainerWidth" min="700" max="1400" step="10" value="1050" oninput="livePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>استدارة حواف البطاقات: <span class="range-value" id="radiusVal">12px</span></label>
+                        <input type="range" id="editCardRadius" min="0" max="35" value="12" oninput="livePreview()">
+                    </div>
+                </div>
+
+                <!-- 5. الأيقونات والرسومات -->
+                <div class="admin-section">
+                    <h3>🎭 الأيقونات والرسومات</h3>
+                    <div class="form-group">
+                        <label>أيقونة / شعار المكتب في الترويسة:</label>
+                        <select id="editSiteIcon" onchange="livePreview()">
+                            <option value="⚖️">⚖️ ميزان العدالة</option>
+                            <option value="🏛️">🏛️ مبنى المحكمة / القانون</option>
+                            <option value="📜">📜 وثيقة قانونية</option>
+                            <option value="🖋️">🖋️ قلم الاستشارات</option>
+                            <option value="🛡️">🛡️ درع الحماية القانونية</option>
+                            <option value="">بدون أيقونة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>أيقونة نموذج طلب الاستشارة:</label>
+                        <select id="editFormIcon" onchange="livePreview()">
+                            <option value="📝">📝 نموذج كتابة</option>
+                            <option value="📋">📋 قائمة استشارة</option>
+                            <option value="⚖️">⚖️ ميزان</option>
+                            <option value="💼">💼 حقيبة محاماة</option>
+                            <option value="">بدون أيقونة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الرسومات والأشكال الهندسية في الترويسة:</label>
+                        <select id="editShowGraphics" onchange="livePreview()">
+                            <option value="yes">إظهار الرسومات والزخارف الهندسية</option>
+                            <option value="no">إخفاء الرسومات (خلفية سادة)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 6. بيانات دخول الأدمن -->
+                <div class="admin-section">
+                    <h3>🔐 إعدادات حساب الأدمن</h3>
                     <div class="form-group">
                         <label>اسم مستخدم الأدمن الجديد:</label>
                         <input type="text" id="newAdminUser" required>
@@ -474,7 +577,7 @@
                             <th>رقم الجوال</th>
                             <th>موضوع الاستفسار</th>
                             <th>تاريخ الإرسال</th>
-                            <th>الحالة والرد القانوني</th>
+                            <th>الحالة وملاحظات الأدمن</th>
                             <th>الإجراءات</th>
                         </tr>
                     </thead>
@@ -488,29 +591,24 @@
     <footer id="siteFooter">
         جميع الحقوق محفوظة © مكتب محمد الشبيبي للاستشارات القانونية والمحاماة
     </footer>
+</div>
 
-    <!-- نافذة الرد وتعديل بيانات الاستشارة للأدمن -->
+    <!-- نافذة تعديل بيانات الاستشارة للأدمن -->
     <div id="editModal" class="modal">
         <div class="modal-content">
-            <h3 style="color: var(--primary); margin-bottom: 12px;">💬 الرد على العميل وإرسال واتساب</h3>
-            
-            <div class="sender-info-tag">
-                <span>📱 رقم المكتب المرسل:</span>
-                <span dir="ltr" id="displaySenderNumber">+966567399387</span>
-            </div>
-
+            <h3 style="color: var(--primary); margin-bottom: 15px;">✏️ تعديل والرد على الاستشارة</h3>
             <input type="hidden" id="editIndex">
             <div class="form-group">
                 <label>اسم العميل:</label>
                 <input type="text" id="editClientName">
             </div>
             <div class="form-group">
-                <label>رقم جوال العميل (المستلم):</label>
+                <label>رقم الجوال:</label>
                 <input type="text" id="editClientPhone" dir="ltr" style="text-align: right;">
             </div>
             <div class="form-group">
                 <label>موضوع الاستفسار:</label>
-                <textarea id="editClientTopic" rows="2"></textarea>
+                <textarea id="editClientTopic" rows="3"></textarea>
             </div>
             <div class="form-group">
                 <label>حالة الاستشارة:</label>
@@ -520,40 +618,40 @@
                 </select>
             </div>
             <div class="form-group">
-                <label>نص الرد القانوني للعميل:</label>
-                <textarea id="editAdminNote" rows="4" placeholder="اكتب الرد القانوني على استفسار العميل هنا..."></textarea>
+                <label>ملاحظات / رد المستشار القانوني:</label>
+                <textarea id="editAdminNote" rows="3" placeholder="اكتب ردك أو ملاحظاتك هنا..."></textarea>
             </div>
-
-            <div class="wa-box">
-                <label style="display: flex; align-items: center; cursor: pointer; margin-bottom: 0; color: #065f46;">
-                    <input type="checkbox" id="sendWaCheckbox" checked>
-                    🚀 إرسال الرد عبر واتساب إلى رقم العميل فور الحفظ
-                </label>
-            </div>
-
             <div style="display: flex; gap: 10px;">
-                <button class="btn btn-wa" onclick="saveAndSendWhatsApp()">💾 حفظ وإرسال إلى واتساب العميل</button>
-                <button class="btn btn-danger" style="width: 32%;" onclick="closeModal()">إلغاء</button>
+                <button class="btn" onclick="saveEditedConsultation()">حفظ التعديلات</button>
+                <button class="btn btn-danger" onclick="closeModal()">إلغاء</button>
             </div>
         </div>
     </div>
 
     <script>
-        // الإعدادات الافتراضية
+        // الإعدادات الافتراضية الكاملة
         const defaultSettings = {
-            title: "⚖️ مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
+            title: "مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
             desc: "نقدم لكم استشارات قانونية دقيقة وموثوقة على يد نخبة من المحامين والمستشارين المرخصين",
-            formHeading: "📝 نموذج طلب استشارة قانونية",
+            formHeading: "نموذج طلب استشارة قانونية",
             submitBtnText: "إرسال الاستشارة الآن",
             successAlert: "✅ تم إرسال استفسارك القانوني بنجاح! سيتواصل معك مكتب محمد الشبيبي قريباً.",
             footerText: "جميع الحقوق محفوظة © مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
-            officeWhatsapp: "+966567399387",
-            waGreeting: "السلام عليكم ورحمة الله وبركاته، حياك الله أخي/أختي",
-            waSignature: "مع تحيات مكتب محمد الشبيبي للاستشارات القانونية والمحاماة ⚖️\nللتواصل المباشر: +966567399387",
-            waInstanceId: "",
-            waApiToken: "",
             primaryColor: "#1a2a44",
-            secondaryColor: "#c59b27"
+            secondaryColor: "#c59b27",
+            bgColor: "#f4f6f9",
+            cardBgColor: "#ffffff",
+            textColor: "#2c3e50",
+            bgImage: "",
+            bgOpacity: 85,
+            fontFamily: "'Tajawal', sans-serif",
+            titleSize: 32,
+            bodySize: 16,
+            containerWidth: 1050,
+            cardRadius: 12,
+            siteIcon: "⚖️",
+            formIcon: "📝",
+            showGraphics: "yes"
         };
 
         // بيانات دخول الأدمن الافتراضية (1091526747)
@@ -562,45 +660,175 @@
             password: "1091526747"
         };
 
-        // تحميل البيانات المحفوظة
         let consultations = JSON.parse(localStorage.getItem('shubaibi_consultations')) || [];
-        let siteSettings = JSON.parse(localStorage.getItem('shubaibi_site_settings')) || { ...defaultSettings };
+        let siteSettings = JSON.parse(localStorage.getItem('shubaibi_visual_settings')) || { ...defaultSettings };
 
-        if (!siteSettings.officeWhatsapp) {
-            siteSettings.officeWhatsapp = "+966567399387";
+        // دالة تحويل اللون Hex إلى RGB لتطبيق شفافية الخلفية
+        function hexToRgb(hex) {
+            const cleanHex = hex.replace('#', '');
+            const bigint = parseInt(cleanHex, 16);
+            const r = (bigint >> 16) & 255;
+            const g = (bigint >> 8) & 255;
+            const b = bigint & 255;
+            return `${r}, ${g}, ${b}`;
         }
 
         // تطبيق الإعدادات على الصفحة وحقول الأدمن
-        function applySiteSettings() {
-            document.title = siteSettings.title;
-            document.getElementById('siteTitle').innerText = siteSettings.title;
-            document.getElementById('siteDesc').innerText = siteSettings.desc;
-            document.getElementById('formHeading').innerText = siteSettings.formHeading;
-            document.getElementById('submitBtnText').innerText = siteSettings.submitBtnText;
-            document.getElementById('siteFooter').innerText = siteSettings.footerText;
+        function applySettingsToPage(settings) {
+            document.title = settings.title;
+            document.getElementById('siteTitle').innerText = settings.title;
+            document.getElementById('siteDesc').innerText = settings.desc;
+            document.getElementById('formHeading').innerText = settings.formHeading;
+            document.getElementById('submitBtnText').innerText = settings.submitBtnText;
+            document.getElementById('siteFooter').innerText = settings.footerText;
 
-            document.documentElement.style.setProperty('--primary', siteSettings.primaryColor);
-            document.documentElement.style.setProperty('--secondary', siteSettings.secondaryColor);
+            // الأيقونات والرسومات
+            document.getElementById('siteIconDisplay').innerText = settings.siteIcon;
+            document.getElementById('formIconDisplay').innerText = settings.formIcon;
+            document.getElementById('headerGraphicsContainer').style.display = settings.showGraphics === 'yes' ? 'block' : 'none';
 
+            // متغيرات CSS للألوان والأحجام والخطوط
+            const root = document.documentElement.style;
+            root.setProperty('--primary', settings.primaryColor);
+            root.setProperty('--secondary', settings.secondaryColor);
+            root.setProperty('--bg-color', settings.bgColor);
+            root.setProperty('--card-bg', settings.cardBgColor);
+            root.setProperty('--text-color', settings.textColor);
+            root.setProperty('--font-family', settings.fontFamily);
+            root.setProperty('--title-size', settings.titleSize + 'px');
+            root.setProperty('--body-size', settings.bodySize + 'px');
+            root.setProperty('--container-width', settings.containerWidth + 'px');
+            root.setProperty('--card-radius', settings.cardRadius + 'px');
+
+            // صورة الخلفية والشفافية
+            const wrapper = document.getElementById('pageWrapper');
+            const rgbBg = hexToRgb(settings.bgColor);
+            if (settings.bgImage) {
+                document.body.style.backgroundImage = `url('${settings.bgImage}')`;
+                const alpha = settings.bgOpacity / 100;
+                wrapper.style.backgroundColor = `rgba(${rgbBg}, ${alpha})`;
+            } else {
+                document.body.style.backgroundImage = 'none';
+                wrapper.style.backgroundColor = settings.bgColor;
+            }
+        }
+
+        // تعبئة حقول لوحة الأدمن بالقيم الحالية
+        function populateAdminInputs() {
             document.getElementById('editSiteTitle').value = siteSettings.title;
             document.getElementById('editSiteDesc').value = siteSettings.desc;
             document.getElementById('editFormHeading').value = siteSettings.formHeading;
             document.getElementById('editSubmitBtnText').value = siteSettings.submitBtnText;
             document.getElementById('editSuccessAlert').value = siteSettings.successAlert;
             document.getElementById('editFooterText').value = siteSettings.footerText;
-            document.getElementById('editOfficeWhatsapp').value = siteSettings.officeWhatsapp;
-            document.getElementById('editWaGreeting').value = siteSettings.waGreeting || defaultSettings.waGreeting;
-            document.getElementById('editWaSignature').value = siteSettings.waSignature || defaultSettings.waSignature;
-            document.getElementById('waInstanceId').value = siteSettings.waInstanceId || "";
-            document.getElementById('waApiToken').value = siteSettings.waApiToken || "";
+
             document.getElementById('editPrimaryColor').value = siteSettings.primaryColor;
             document.getElementById('editSecondaryColor').value = siteSettings.secondaryColor;
-            document.getElementById('displaySenderNumber').innerText = siteSettings.officeWhatsapp;
+            document.getElementById('editBgColor').value = siteSettings.bgColor;
+            document.getElementById('editCardBgColor').value = siteSettings.cardBgColor;
+            document.getElementById('editTextColor').value = siteSettings.textColor;
+
+            document.getElementById('editBgImageUrl').value = siteSettings.bgImage.startsWith('data:') ? '' : siteSettings.bgImage;
+            document.getElementById('editBgOpacity').value = siteSettings.bgOpacity;
+            document.getElementById('opacityVal').innerText = siteSettings.bgOpacity + '%';
+
+            document.getElementById('editFontFamily').value = siteSettings.fontFamily;
+            document.getElementById('editTitleSize').value = siteSettings.titleSize;
+            document.getElementById('titleSizeVal').innerText = siteSettings.titleSize + 'px';
+            document.getElementById('editBodySize').value = siteSettings.bodySize;
+            document.getElementById('bodySizeVal').innerText = siteSettings.bodySize + 'px';
+            document.getElementById('editContainerWidth').value = siteSettings.containerWidth;
+            document.getElementById('widthVal').innerText = siteSettings.containerWidth + 'px';
+            document.getElementById('editCardRadius').value = siteSettings.cardRadius;
+            document.getElementById('radiusVal').innerText = siteSettings.cardRadius + 'px';
+
+            document.getElementById('editSiteIcon').value = siteSettings.siteIcon;
+            document.getElementById('editFormIcon').value = siteSettings.formIcon;
+            document.getElementById('editShowGraphics').value = siteSettings.showGraphics;
 
             document.getElementById('newAdminUser').value = adminCreds.username;
             document.getElementById('newAdminPass').value = adminCreds.password;
         }
-        applySiteSettings();
+
+        // معاينة فورية للتعديلات أثناء التحريك والكتابة
+        function livePreview() {
+            const urlInput = document.getElementById('editBgImageUrl').value.trim();
+            const currentBg = urlInput ? urlInput : siteSettings.bgImage;
+
+            const tempSettings = {
+                title: document.getElementById('editSiteTitle').value,
+                desc: document.getElementById('editSiteDesc').value,
+                formHeading: document.getElementById('editFormHeading').value,
+                submitBtnText: document.getElementById('editSubmitBtnText').value,
+                successAlert: document.getElementById('editSuccessAlert').value,
+                footerText: document.getElementById('editFooterText').value,
+                primaryColor: document.getElementById('editPrimaryColor').value,
+                secondaryColor: document.getElementById('editSecondaryColor').value,
+                bgColor: document.getElementById('editBgColor').value,
+                cardBgColor: document.getElementById('editCardBgColor').value,
+                textColor: document.getElementById('editTextColor').value,
+                bgImage: currentBg,
+                bgOpacity: document.getElementById('editBgOpacity').value,
+                fontFamily: document.getElementById('editFontFamily').value,
+                titleSize: document.getElementById('editTitleSize').value,
+                bodySize: document.getElementById('editBodySize').value,
+                containerWidth: document.getElementById('editContainerWidth').value,
+                cardRadius: document.getElementById('editCardRadius').value,
+                siteIcon: document.getElementById('editSiteIcon').value,
+                formIcon: document.getElementById('editFormIcon').value,
+                showGraphics: document.getElementById('editShowGraphics').value
+            };
+
+            document.getElementById('opacityVal').innerText = tempSettings.bgOpacity + '%';
+            document.getElementById('titleSizeVal').innerText = tempSettings.titleSize + 'px';
+            document.getElementById('bodySizeVal').innerText = tempSettings.bodySize + 'px';
+            document.getElementById('widthVal').innerText = tempSettings.containerWidth + 'px';
+            document.getElementById('radiusVal').innerText = tempSettings.cardRadius + 'px';
+
+            applySettingsToPage(tempSettings);
+            return tempSettings;
+        }
+
+        // رفع صورة خلفية من الجهاز
+        function uploadBackgroundImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                siteSettings.bgImage = e.target.result;
+                document.getElementById('editBgImageUrl').value = '';
+                livePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // إزالة صورة الخلفية
+        function clearBackgroundImage() {
+            siteSettings.bgImage = '';
+            document.getElementById('editBgImageUrl').value = '';
+            livePreview();
+        }
+
+        // حفظ كافة الإعدادات
+        function saveAllSettings() {
+            siteSettings = livePreview();
+            localStorage.setItem('shubaibi_visual_settings', JSON.stringify(siteSettings));
+            alert('✅ تم حفظ كافة تعديلات الصفحة والألوان والخلفية والأحجام بنجاح!');
+        }
+
+        // استعادة الإعدادات الافتراضية
+        function resetDefaultSettings() {
+            if (confirm('هل تريد استعادة جميع إعدادات التصميم والنصوص الافتراضية؟')) {
+                siteSettings = { ...defaultSettings };
+                localStorage.setItem('shubaibi_visual_settings', JSON.stringify(siteSettings));
+                applySettingsToPage(siteSettings);
+                populateAdminInputs();
+                alert('🔄 تمت استعادة الإعدادات الافتراضية.');
+            }
+        }
+
+        // تشغيل الإعدادات عند تحميل الصفحة
+        applySettingsToPage(siteSettings);
 
         // التنقل بين التبويبات
         function showSection(sectionId, btn) {
@@ -630,8 +858,7 @@
                 topic: topic,
                 date: dateStr,
                 status: 'قيد المراجعة',
-                note: '',
-                waSent: false
+                note: ''
             });
 
             localStorage.setItem('shubaibi_consultations', JSON.stringify(consultations));
@@ -654,7 +881,7 @@
                 document.getElementById('adminPasswordInput').value = '';
                 document.getElementById('mainTabs').style.display = 'none';
                 showSection('adminDashboard', null);
-                applySiteSettings();
+                populateAdminInputs();
                 renderConsultationsTable();
             } else {
                 alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة!');
@@ -678,74 +905,10 @@
 
         // تسجيل خروج الأدمن
         function logoutAdmin() {
+            applySettingsToPage(siteSettings);
             document.getElementById('mainTabs').style.display = 'flex';
             const firstTab = document.querySelector('.tab-btn');
             showSection('clientSection', firstTab);
-        }
-
-        // حفظ تعديلات إعدادات الصفحة والمظهر وقالب واتساب
-        function saveSiteSettings() {
-            siteSettings = {
-                title: document.getElementById('editSiteTitle').value.trim(),
-                desc: document.getElementById('editSiteDesc').value.trim(),
-                formHeading: document.getElementById('editFormHeading').value.trim(),
-                submitBtnText: document.getElementById('editSubmitBtnText').value.trim(),
-                successAlert: document.getElementById('editSuccessAlert').value.trim(),
-                footerText: document.getElementById('editFooterText').value.trim(),
-                officeWhatsapp: document.getElementById('editOfficeWhatsapp').value.trim() || "+966567399387",
-                waGreeting: document.getElementById('editWaGreeting').value.trim(),
-                waSignature: document.getElementById('editWaSignature').value.trim(),
-                waInstanceId: document.getElementById('waInstanceId').value.trim(),
-                waApiToken: document.getElementById('waApiToken').value.trim(),
-                primaryColor: document.getElementById('editPrimaryColor').value,
-                secondaryColor: document.getElementById('editSecondaryColor').value
-            };
-
-            localStorage.setItem('shubaibi_site_settings', JSON.stringify(siteSettings));
-            applySiteSettings();
-            alert('✅ تم حفظ كافة الإعدادات والتعديلات بنجاح!');
-        }
-
-        // استعادة الإعدادات الافتراضية
-        function resetDefaultSettings() {
-            if (confirm('هل تريد استعادة النصوص والألوان الافتراضية لمكتب محمد الشبيبي؟')) {
-                siteSettings = { ...defaultSettings };
-                localStorage.setItem('shubaibi_site_settings', JSON.stringify(siteSettings));
-                applySiteSettings();
-                alert('🔄 تمت استعادة الإعدادات الافتراضية.');
-            }
-        }
-
-        // تنسيق رقم جوال العميل لصيغة واتساب الدولية (السعودية 966)
-        function formatPhoneForWhatsApp(phone) {
-            let cleaned = phone.replace(/\D/g, '');
-            if (cleaned.startsWith('00')) {
-                cleaned = cleaned.substring(2);
-            } else if (cleaned.startsWith('05')) {
-                cleaned = '966' + cleaned.substring(1);
-            } else if (cleaned.startsWith('5') && cleaned.length === 9) {
-                cleaned = '966' + cleaned;
-            }
-            return cleaned;
-        }
-
-        // صياغة الرد القانوني المعتمد للتحويل التلقائي إلى واتساب
-        function buildWhatsAppMessage(clientName, topic, replyText) {
-            const greeting = siteSettings.waGreeting || defaultSettings.waGreeting;
-            const signature = siteSettings.waSignature || defaultSettings.waSignature;
-            const senderNo = siteSettings.officeWhatsapp || "+966567399387";
-
-            return `${greeting} *${clientName}*،\n` +
-                   `تم الرد على استشارتك من قِبل *مكتب محمد الشبيبي للاستشارات القانونية* (${senderNo}):\n\n` +
-                   `📌 *موضوع الاستشارة:*\n"${topic}"\n\n` +
-                   `⚖️ *الرد القانوني:*\n${replyText}\n\n` +
-                   `${signature}`;
-        }
-
-        // إنشاء رابط واتساب الصحيح
-        function getWhatsAppLink(phone, message) {
-            const formattedPhone = formatPhoneForWhatsApp(phone);
-            return `https://whatsapp.com{formattedPhone}&text=${encodeURIComponent(message)}`;
         }
 
         // عرض الاستشارات في جدول الأدمن
@@ -761,27 +924,21 @@
 
             consultations.forEach((item, index) => {
                 const badgeClass = item.status === 'تم الرد والتواصل' ? 'badge-done' : 'badge-new';
-                const noteText = item.note ? `<div style="margin-top:6px; font-size:0.85rem; color:#1e293b; background:#f1f5f9; padding:6px; border-radius:6px;"><strong>الرد:</strong> ${item.note}</div>` : '';
-                const waBadge = item.waSent ? `<div style="margin-top:4px; font-size:0.8rem; color:#128C7E; font-weight:700;">✔️ تم الإرسال عبر واتساب</div>` : '';
-
-                const waMsg = buildWhatsAppMessage(item.name, item.topic, item.note || 'نود إفادتكم بخصوص استشارتكم القانونية المسجلة لدينا...');
-                const waUrl = getWhatsAppLink(item.phone, waMsg);
+                const noteText = item.note ? `<div style="margin-top:6px; font-size:0.85em; color:#1e293b; background:#f1f5f9; padding:6px; border-radius:6px;"><strong>الرد / الملاحظة:</strong> ${item.note}</div>` : '';
 
                 const row = `
                     <tr>
                         <td>${index + 1}</td>
                         <td><strong>${item.name}</strong></td>
                         <td dir="ltr" style="text-align:right;">${item.phone}</td>
-                        <td style="max-width: 260px; white-space: pre-wrap;">${item.topic}</td>
-                        <td style="font-size: 0.85rem;">${item.date}</td>
+                        <td style="max-width: 280px; white-space: pre-wrap;">${item.topic}</td>
+                        <td style="font-size: 0.85em;">${item.date}</td>
                         <td>
                             <span class="badge ${badgeClass}">${item.status}</span>
-                            ${waBadge}
                             ${noteText}
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-edit" onclick="openEditModal(${index})">💬 رد / تعديل</button>
-                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa" onclick="markWaSent(${index})">📱 إرسال واتساب</a>
+                            <button class="btn btn-sm btn-edit" onclick="openEditModal(${index})">✏️ تعديل / رد</button>
                             <button class="btn btn-sm btn-danger" onclick="deleteConsultation(${index})">🗑️ حذف</button>
                         </td>
                     </tr>
@@ -790,23 +947,15 @@
             });
         }
 
-        function markWaSent(index) {
-            consultations[index].waSent = true;
-            localStorage.setItem('shubaibi_consultations', JSON.stringify(consultations));
-            setTimeout(renderConsultationsTable, 500);
-        }
-
-        // فتح نافذة التعديل والرد للأدمن
+        // فتح نافذة التعديل للأدمن
         function openEditModal(index) {
             const item = consultations[index];
             document.getElementById('editIndex').value = index;
             document.getElementById('editClientName').value = item.name;
             document.getElementById('editClientPhone').value = item.phone;
             document.getElementById('editClientTopic').value = item.topic;
-            document.getElementById('editStatus').value = item.status === 'قيد المراجعة' ? 'تم الرد والتواصل' : item.status;
+            document.getElementById('editStatus').value = item.status;
             document.getElementById('editAdminNote').value = item.note || '';
-            document.getElementById('displaySenderNumber').innerText = siteSettings.officeWhatsapp || "+966567399387";
-            document.getElementById('sendWaCheckbox').checked = true;
             document.getElementById('editModal').style.display = 'flex';
         }
 
@@ -814,60 +963,14 @@
             document.getElementById('editModal').style.display = 'none';
         }
 
-        // حفظ الرد وإرساله إلى واتساب العميل
-        async function saveAndSendWhatsApp() {
+        // حفظ التعديلات على الاستشارة
+        function saveEditedConsultation() {
             const index = document.getElementById('editIndex').value;
-            const clientName = document.getElementById('editClientName').value.trim();
-            const clientPhone = document.getElementById('editClientPhone').value.trim();
-            const clientTopic = document.getElementById('editClientTopic').value.trim();
-            const status = document.getElementById('editStatus').value;
-            const replyNote = document.getElementById('editAdminNote').value.trim();
-            const shouldSendWa = document.getElementById('sendWaCheckbox').checked;
-
-            if (shouldSendWa && !replyNote) {
-                alert('⚠️ يرجى كتابة نص الرد القانوني أولاً ليتم إرساله عبر واتساب.');
-                return;
-            }
-
-            consultations[index].name = clientName;
-            consultations[index].phone = clientPhone;
-            consultations[index].topic = clientTopic;
-            consultations[index].status = status;
-            consultations[index].note = replyNote;
-
-            if (shouldSendWa) {
-                consultations[index].waSent = true;
-                const formattedPhone = formatPhoneForWhatsApp(clientPhone);
-                const fullMessage = buildWhatsAppMessage(clientName, clientTopic, replyNote);
-
-                // 1. إذا كان الأدمن قد وضع بيانات UltraMsg API يتم الإرسال الصامت في الخلفية
-                if (siteSettings.waInstanceId && siteSettings.waApiToken) {
-                    try {
-                        const apiUrl = `https://ultramsg.com{siteSettings.waInstanceId}/messages/chat`;
-                        const response = await fetch(apiUrl, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                token: siteSettings.waApiToken,
-                                to: formattedPhone,
-                                body: fullMessage
-                            })
-                        });
-
-                        if (response.ok) {
-                            alert(`✅ تم إرسال الرد عبر واتساب تلقائياً إلى العميل (${clientPhone}) من رقم المكتب!`);
-                        } else {
-                            window.open(getWhatsAppLink(clientPhone, fullMessage), '_blank');
-                        }
-                    } catch (err) {
-                        window.open(getWhatsAppLink(clientPhone, fullMessage), '_blank');
-                    }
-                } else {
-                    // 2. الفتح الفوري لمحادثة واتساب العميل مع تعبئة الرد تلقائياً
-                    const whatsappUrl = getWhatsAppLink(clientPhone, fullMessage);
-                    window.open(whatsappUrl, '_blank');
-                }
-            }
+            consultations[index].name = document.getElementById('editClientName').value.trim();
+            consultations[index].phone = document.getElementById('editClientPhone').value.trim();
+            consultations[index].topic = document.getElementById('editClientTopic').value.trim();
+            consultations[index].status = document.getElementById('editStatus').value;
+            consultations[index].note = document.getElementById('editAdminNote').value.trim();
 
             localStorage.setItem('shubaibi_consultations', JSON.stringify(consultations));
             closeModal();
