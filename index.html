@@ -141,7 +141,9 @@
         }
 
         label {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 6px;
             font-weight: 700;
             margin-bottom: 6px;
             color: var(--primary);
@@ -150,7 +152,7 @@
 
         input, textarea, select {
             width: 100%;
-            padding: 11px 14px;
+            padding: 12px 14px;
             border: 1.5px solid #cbd5e1;
             border-radius: 8px;
             font-size: 1rem;
@@ -186,6 +188,7 @@
             justify-content: center;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
         }
 
         .btn:hover { opacity: 0.92; transform: translateY(-1px); }
@@ -295,7 +298,7 @@
             border: 1px solid #86efac;
         }
 
-        /* نافذة منبثقة لعرض التفاصيل */
+        /* نافذة منبثقة */
         .modal {
             display: none;
             position: fixed;
@@ -339,10 +342,10 @@
 
     <!-- أزرار التنقل الرئيسية -->
     <div class="nav-bar">
-        <button class="nav-btn active" onclick="switchMainView('clientView', this)">
+        <button type="button" class="nav-btn active" onclick="switchMainView('clientView', this)">
             <span id="uiTabClientIcon">📝</span> <span id="uiTabClientText">تقديم استفسار قانوني</span>
         </button>
-        <button class="nav-btn" onclick="switchMainView('adminLoginView', this)">
+        <button type="button" class="nav-btn" onclick="switchMainView('adminLoginView', this)">
             <span id="uiTabAdminIcon">🔐</span> <span id="uiTabAdminText">لوحة التحكم</span>
         </button>
     </div>
