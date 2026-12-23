@@ -7,13 +7,14 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
-            --primary: #0f291e;      /* أخضر ملكي داكن مطابق للشعار */
-            --secondary: #a6894b;    /* ذهبي مطابق للشعار */
+            --primary: #0b2619;
+            --secondary: #9c824c;
+            --header-bg: #f7f4ef;
             --bg-color: #f4f6f9;
             --card-bg: #ffffff;
             --text-color: #1f2937;
             --font-family: 'Tajawal', sans-serif;
-            --logo-height: 170px;
+            --logo-height: 195px;
             --body-size: 16px;
             --container-width: 1050px;
             --card-radius: 12px;
@@ -51,49 +52,31 @@
             transition: background-color 0.3s ease;
         }
 
-        /* ترويسة الشعار في أعلى الصفحة */
         header {
-            background-color: #faf7f2; /* نفس لون خلفية الشعار الكريمية */
-            padding: 15px 10px 0 10px;
+            background-color: var(--header-bg);
+            width: 100%;
             text-align: center;
             border-bottom: 5px solid var(--secondary);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             position: relative;
             overflow: hidden;
-        }
-
-        .logo-container {
-            max-width: 1150px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            line-height: 0;
         }
 
         .header-logo-img {
-            max-width: 100%;
+            width: 100%;
+            max-width: 1200px;
             height: var(--logo-height);
             object-fit: contain;
             display: block;
             margin: 0 auto;
         }
 
-        .header-subtext {
-            color: var(--primary);
-            font-size: 1.02em;
-            font-weight: 700;
-            padding: 8px 15px 14px 15px;
-            max-width: 780px;
-            margin: 0 auto;
-        }
-
-        /* الرسومات والزخارف الهندسية في الترويسة */
         .header-graphics {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            opacity: 0.08;
+            opacity: 0.07;
             background-image: radial-gradient(var(--secondary) 1.5px, transparent 1.5px);
             background-size: 35px 35px;
         }
@@ -106,7 +89,6 @@
             flex: 1;
         }
 
-        /* التبويبات */
         .tabs {
             display: flex;
             justify-content: center;
@@ -128,11 +110,10 @@
 
         .tab-btn.active {
             background: var(--primary);
-            color: #faf7f2;
+            color: #f7f4ef;
             border-color: var(--primary);
         }
 
-        /* البطاقات */
         .card {
             background: var(--card-bg);
             padding: 30px;
@@ -149,7 +130,6 @@
             font-size: 1.45em;
         }
 
-        /* النماذج */
         .form-group {
             margin-bottom: 15px;
         }
@@ -187,7 +167,7 @@
         input:focus, textarea:focus, select:focus {
             outline: none;
             border-color: var(--secondary);
-            box-shadow: 0 0 0 3px rgba(166, 137, 75, 0.25);
+            box-shadow: 0 0 0 3px rgba(156, 130, 76, 0.25);
         }
 
         .btn {
@@ -218,7 +198,6 @@
         .btn-edit { background: #0284c7; color: #fff; }
         .btn-secondary { background: #64748b; color: #fff; }
 
-        /* شبكة إعدادات الأدمن */
         .admin-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -250,14 +229,13 @@
         .range-value {
             float: left;
             font-weight: 800;
-            color: #faf7f2;
+            color: #f7f4ef;
             background: var(--primary);
             padding: 1px 8px;
             border-radius: 12px;
             font-size: 0.82em;
         }
 
-        /* الجدول */
         .table-responsive {
             overflow-x: auto;
             margin-top: 15px;
@@ -294,7 +272,6 @@
         .badge-new { background: #fef3c7; color: #92400e; }
         .badge-done { background: #d1fae5; color: #065f46; }
 
-        /* نافذة التعديل المنبثقة */
         .modal {
             display: none;
             position: fixed;
@@ -329,7 +306,7 @@
 
         footer {
             background: var(--primary);
-            color: #faf7f2;
+            color: #f7f4ef;
             text-align: center;
             padding: 18px;
             margin-top: 40px;
@@ -341,25 +318,19 @@
 <body>
 
 <div class="page-wrapper" id="pageWrapper">
-    <!-- ترويسة الشعار -->
     <header id="mainHeader">
         <div id="headerGraphicsContainer">
             <div class="header-graphics"></div>
         </div>
-        <div class="logo-container">
-            <img src="logo.png" id="headerLogoImg" alt="MKS Legal - Mohammed K. Alshabibi" class="header-logo-img">
-            <p id="siteDesc" class="header-subtext">نقدم لكم استشارات قانونية دقيقة وموثوقة على يد نخبة من المحامين والمستشارين المرخصين</p>
-        </div>
+        <img id="headerLogoImg" alt="MKS Legal - Mohammed K. Alshabibi" class="header-logo-img">
     </header>
 
     <div class="container">
-        <!-- أزرار التنقل -->
         <div class="tabs" id="mainTabs">
             <button class="tab-btn active" onclick="showSection('clientSection', this)">تقديم استشارة قانونية</button>
             <button class="tab-btn" onclick="showSection('adminLoginSection', this)">دخول الأدمن</button>
         </div>
 
-        <!-- 1. قسم العميل (تسجيل استشارة) -->
         <div id="clientSection" class="card">
             <h2><span id="formIconDisplay">📝</span> <span id="formHeading">نموذج طلب استشارة قانونية</span></h2>
             <div id="successMsg" class="alert-success"></div>
@@ -380,7 +351,6 @@
             </form>
         </div>
 
-        <!-- 2. قسم تسجيل دخول الأدمن -->
         <div id="adminLoginSection" class="card" style="display: none; max-width: 450px; margin: 0 auto;">
             <h2>🔐 تسجيل دخول الإدارة</h2>
             <form onsubmit="loginAdmin(event)">
@@ -396,7 +366,6 @@
             </form>
         </div>
 
-        <!-- 3. لوحة تحكم الأدمن الكاملة -->
         <div id="adminDashboard" class="card" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 15px;">
                 <h2 style="margin: 0; border: none; padding: 0;">⚙️ لوحة تحكم الأدمن الشاملة</h2>
@@ -408,7 +377,6 @@
             </div>
 
             <div class="admin-grid">
-                <!-- 1. إعدادات الشعار في أعلى الصفحة -->
                 <div class="admin-section">
                     <h3>🏛️ صورة الشعار في أعلى الصفحة</h3>
                     <div class="form-group">
@@ -417,25 +385,21 @@
                     </div>
                     <div class="form-group">
                         <label>أو وضع رابط مباشر لصورة الشعار (URL):</label>
-                        <input type="text" id="editLogoUrl" placeholder="logo.png أو https://..." oninput="livePreview()">
+                        <input type="text" id="editLogoUrl" placeholder="اتركه فارغاً لاستخدام شعار MKS المدمج" oninput="livePreview()">
                     </div>
                     <div class="form-group">
-                        <label>ارتفاع صورة الشعار: <span class="range-value" id="logoHeightVal">170px</span></label>
-                        <input type="range" id="editLogoHeight" min="80" max="300" value="170" oninput="livePreview()">
+                        <label>ارتفاع الصورة العلوية: <span class="range-value" id="logoHeightVal">195px</span></label>
+                        <input type="range" id="editLogoHeight" min="90" max="320" value="195" oninput="livePreview()">
                     </div>
                     <div class="form-group">
-                        <label>لون خلفية ترويسة الشعار:</label>
-                        <input type="color" id="editHeaderBgColor" value="#faf7f2" oninput="livePreview()">
+                        <label>لون خلفية شريط الصورة العلوي:</label>
+                        <input type="color" id="editHeaderBgColor" value="#f7f4ef" oninput="livePreview()">
                     </div>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="restoreEmbeddedLogo()">↩️ استعادة شعار MKS المدمج</button>
                 </div>
 
-                <!-- 2. تعديل الكتابة ونصوص الصفحة -->
                 <div class="admin-section">
                     <h3>✍️ تعديل الكتابة ونصوص الصفحة</h3>
-                    <div class="form-group">
-                        <label>النص الترحيبي أسفل الشعار (اتركه فارغاً لإخفائه):</label>
-                        <textarea id="editSiteDesc" rows="2" oninput="livePreview()"></textarea>
-                    </div>
                     <div class="form-group">
                         <label>عنوان نموذج الاستشارة:</label>
                         <input type="text" id="editFormHeading" oninput="livePreview()">
@@ -454,7 +418,6 @@
                     </div>
                 </div>
 
-                <!-- 3. تعديل ألوان الصفحة -->
                 <div class="admin-section">
                     <h3>🎨 ألوان الصفحة والعناصر</h3>
                     <div class="two-cols">
@@ -481,12 +444,11 @@
                     </div>
                 </div>
 
-                <!-- 4. تعديل خلفية الصفحة -->
                 <div class="admin-section">
                     <h3>🖼️ خلفية الصفحة</h3>
                     <div class="form-group">
                         <label>رابط صورة خلفية (URL):</label>
-                        <input type="url" id="editBgImageUrl" placeholder="https://example.com" oninput="livePreview()">
+                        <input type="url" id="editBgImageUrl" placeholder="https://..." oninput="livePreview()">
                     </div>
                     <div class="form-group">
                         <label>أو اختر صورة خلفية من جهازك:</label>
@@ -499,7 +461,6 @@
                     <button type="button" class="btn btn-sm btn-danger" onclick="clearBackgroundImage()">🗑️ إزالة صورة الخلفية</button>
                 </div>
 
-                <!-- 5. أحجام الصفحة والخطوط والأيقونات -->
                 <div class="admin-section">
                     <h3>📐 أحجام الصفحة والخطوط والأيقونات</h3>
                     <div class="form-group">
@@ -544,7 +505,6 @@
                     </div>
                 </div>
 
-                <!-- 6. بيانات دخول الأدمن -->
                 <div class="admin-section">
                     <h3>🔐 إعدادات حساب الأدمن</h3>
                     <div class="form-group">
@@ -559,7 +519,6 @@
                 </div>
             </div>
 
-            <!-- جدول الاستشارات المسجلة -->
             <h3 style="color: var(--primary); margin-bottom: 10px;">📋 قائمة الاستشارات المسجلة من العملاء (<span id="totalCount">0</span>)</h3>
             <div class="table-responsive">
                 <table>
@@ -580,13 +539,11 @@
         </div>
     </div>
 
-    <!-- تذييل الصفحة -->
     <footer id="siteFooter">
         جميع الحقوق محفوظة © مكتب محمد الشبيبي للاستشارات القانونية والمحاماة | MKS Legal
     </footer>
 </div>
 
-    <!-- نافذة تعديل بيانات الاستشارة للأدمن -->
     <div id="editModal" class="modal">
         <div class="modal-content">
             <h3 style="color: var(--primary); margin-bottom: 15px;">✏️ تعديل والرد على الاستشارة</h3>
@@ -622,18 +579,62 @@
     </div>
 
     <script>
-        // الإعدادات الافتراضية الكاملة متوافقة مع شعار MKS Legal
+        // شعار MKS Legal مدمج بصيغة SVG عالية الدقة ليظهر فوراً بدون أي أخطاء
+        const embeddedMksLogoSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+            <svg xmlns="http://w3.org" viewBox="0 0 1100 280" width="1100" height="280">
+                <rect width="1100" height="280" fill="#f7f4ef"/>
+                <!-- الميزان الذهبي في الأعلى -->
+                <g transform="translate(550, 22)">
+                    <!-- عمود الميزان المزدوج -->
+                    <rect x="-8" y="8" width="5" height="68" fill="#9c824c"/>
+                    <rect x="3" y="8" width="5" height="68" fill="#9c824c"/>
+                    <polygon points="0,0 -6,10 6,10" fill="#9c824c"/>
+                    <!-- عارضة الميزان -->
+                    <path d="M -38 14 Q -18 6 0 12 Q 18 6 38 14 L 36 18 Q 18 11 0 16 Q -18 11 -36 18 Z" fill="#9c824c"/>
+                    <!-- كفة اليسار -->
+                    <line x1="-34" y1="16" x2="-48" y2="48" stroke="#0b2619" stroke-width="2"/>
+                    <line x1="-34" y1="16" x2="-20" y2="48" stroke="#0b2619" stroke-width="2"/>
+                    <path d="M -50 48 Q -34 62 -18 48 Z" fill="#0b2619"/>
+                    <!-- كفة اليمين -->
+                    <line x1="34" y1="16" x2="20" y2="48" stroke="#0b2619" stroke-width="2"/>
+                    <line x1="34" y1="16" x2="48" y2="48" stroke="#0b2619" stroke-width="2"/>
+                    <path d="M 18 48 Q 34 62 50 48 Z" fill="#0b2619"/>
+                </g>
+                <!-- أحرف MKS -->
+                <g transform="translate(550, 165)" text-anchor="middle">
+                    <text x="-82" y="0" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="96" fill="#0b2619" letter-spacing="-4">M</text>
+                    <text x="-12" y="0" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="96" fill="#0b2619">K</text>
+                    <!-- خط ذهبي مائل داخل حرف K -->
+                    <polygon points="-24,0 -13,0 18,-44 7,-44" fill="#9c824c"/>
+                    <text x="58" y="0" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="96" fill="#0b2619">S</text>
+                </g>
+                <!-- كلمة LEGAL بين خطين ذهبيين -->
+                <g transform="translate(550, 194)">
+                    <line x1="-115" y1="-6" x2="-68" y2="-6" stroke="#9c824c" stroke-width="2"/>
+                    <text x="0" y="0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="19" fill="#0b2619" letter-spacing="8">LEGAL</text>
+                    <line x1="65" y1="-6" x2="115" y2="-6" stroke="#9c824c" stroke-width="2"/>
+                </g>
+                <!-- الاسم الكامل -->
+                <text x="550" y="232" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="29" fill="#0b2619" letter-spacing="0.5">Mohammed K. Alshabibi</text>
+                <!-- المسمى المرخص -->
+                <g transform="translate(550, 260)">
+                    <line x1="-185" y1="-6" x2="-102" y2="-6" stroke="#9c824c" stroke-width="1.8"/>
+                    <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="20" fill="#9c824c" letter-spacing="0.8">Licensed Lawyer</text>
+                    <line x1="102" y1="-6" x2="185" y2="-6" stroke="#9c824c" stroke-width="1.8"/>
+                </g>
+            </svg>
+        `);
+
         const defaultSettings = {
-            logoUrl: "logo.png",
-            logoHeight: 170,
-            headerBgColor: "#faf7f2",
-            desc: "نقدم لكم استشارات قانونية دقيقة وموثوقة على يد نخبة من المحامين والمستشارين المرخصين",
+            logoUrl: embeddedMksLogoSvg,
+            logoHeight: 195,
+            headerBgColor: "#f7f4ef",
             formHeading: "نموذج طلب استشارة قانونية",
             submitBtnText: "إرسال الاستشارة الآن",
             successAlert: "✅ تم إرسال استفسارك القانوني بنجاح! سيتواصل معك مكتب محمد الشبيبي قريباً.",
             footerText: "جميع الحقوق محفوظة © مكتب محمد الشبيبي للاستشارات القانونية والمحاماة | MKS Legal",
-            primaryColor: "#0f291e",
-            secondaryColor: "#a6894b",
+            primaryColor: "#0b2619",
+            secondaryColor: "#9c824c",
             bgColor: "#f4f6f9",
             cardBgColor: "#ffffff",
             textColor: "#1f2937",
@@ -647,14 +648,13 @@
             showGraphics: "yes"
         };
 
-        // بيانات دخول الأدمن الافتراضية (1091526747)
         let adminCreds = JSON.parse(localStorage.getItem('shubaibi_admin_creds')) || {
             username: "1091526747",
             password: "1091526747"
         };
 
         let consultations = JSON.parse(localStorage.getItem('shubaibi_consultations')) || [];
-        let siteSettings = JSON.parse(localStorage.getItem('shubaibi_mks_settings')) || { ...defaultSettings };
+        let siteSettings = JSON.parse(localStorage.getItem('shubaibi_mks_svg_settings')) || { ...defaultSettings };
 
         function hexToRgb(hex) {
             const cleanHex = hex.replace('#', '');
@@ -665,20 +665,13 @@
             return `${r}, ${g}, ${b}`;
         }
 
-        // تطبيق الإعدادات على الصفحة
         function applySettingsToPage(settings) {
             const logoImg = document.getElementById('headerLogoImg');
-            logoImg.src = settings.logoUrl || "logo.png";
+            logoImg.src = settings.logoUrl || embeddedMksLogoSvg;
+            logoImg.onerror = function() {
+                this.src = embeddedMksLogoSvg;
+            };
 
-            const descEl = document.getElementById('siteDesc');
-            if (settings.desc && settings.desc.trim() !== "") {
-                descEl.style.display = "block";
-                descEl.innerText = settings.desc;
-            } else {
-                descEl.style.display = "none";
-            }
-
-            document.getElementById('mainHeader').style.backgroundColor = settings.headerBgColor || "#faf7f2";
             document.getElementById('formHeading').innerText = settings.formHeading;
             document.getElementById('submitBtnText').innerText = settings.submitBtnText;
             document.getElementById('siteFooter').innerText = settings.footerText;
@@ -688,6 +681,7 @@
             const root = document.documentElement.style;
             root.setProperty('--primary', settings.primaryColor);
             root.setProperty('--secondary', settings.secondaryColor);
+            root.setProperty('--header-bg', settings.headerBgColor || "#f7f4ef");
             root.setProperty('--bg-color', settings.bgColor);
             root.setProperty('--card-bg', settings.cardBgColor);
             root.setProperty('--text-color', settings.textColor);
@@ -709,14 +703,12 @@
             }
         }
 
-        // تعبئة حقول لوحة الأدمن
         function populateAdminInputs() {
             document.getElementById('editLogoUrl').value = siteSettings.logoUrl.startsWith('data:') ? '' : siteSettings.logoUrl;
             document.getElementById('editLogoHeight').value = siteSettings.logoHeight;
             document.getElementById('logoHeightVal').innerText = siteSettings.logoHeight + 'px';
-            document.getElementById('editHeaderBgColor').value = siteSettings.headerBgColor || "#faf7f2";
+            document.getElementById('editHeaderBgColor').value = siteSettings.headerBgColor || "#f7f4ef";
 
-            document.getElementById('editSiteDesc').value = siteSettings.desc;
             document.getElementById('editFormHeading').value = siteSettings.formHeading;
             document.getElementById('editSubmitBtnText').value = siteSettings.submitBtnText;
             document.getElementById('editSuccessAlert').value = siteSettings.successAlert;
@@ -747,7 +739,6 @@
             document.getElementById('newAdminPass').value = adminCreds.password;
         }
 
-        // معاينة فورية للتعديلات
         function livePreview() {
             const logoUrlInput = document.getElementById('editLogoUrl').value.trim();
             const currentLogo = logoUrlInput ? logoUrlInput : siteSettings.logoUrl;
@@ -759,7 +750,6 @@
                 logoUrl: currentLogo,
                 logoHeight: document.getElementById('editLogoHeight').value,
                 headerBgColor: document.getElementById('editHeaderBgColor').value,
-                desc: document.getElementById('editSiteDesc').value,
                 formHeading: document.getElementById('editFormHeading').value,
                 submitBtnText: document.getElementById('editSubmitBtnText').value,
                 successAlert: document.getElementById('editSuccessAlert').value,
@@ -789,7 +779,6 @@
             return tempSettings;
         }
 
-        // رفع صورة الشعار من الجهاز مباشرة
         function uploadLogoImage(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -802,7 +791,12 @@
             reader.readAsDataURL(file);
         }
 
-        // رفع صورة خلفية الصفحة من الجهاز
+        function restoreEmbeddedLogo() {
+            siteSettings.logoUrl = embeddedMksLogoSvg;
+            document.getElementById('editLogoUrl').value = '';
+            livePreview();
+        }
+
         function uploadBackgroundImage(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -823,14 +817,14 @@
 
         function saveAllSettings() {
             siteSettings = livePreview();
-            localStorage.setItem('shubaibi_mks_settings', JSON.stringify(siteSettings));
-            alert('✅ تم حفظ كافة تعديلات الشعار والصفحة والألوان بنجاح!');
+            localStorage.setItem('shubaibi_mks_svg_settings', JSON.stringify(siteSettings));
+            alert('✅ تم حفظ كافة تعديلات الصورة العلوية والصفحة والألوان بنجاح!');
         }
 
         function resetDefaultSettings() {
-            if (confirm('هل تريد استعادة جميع إعدادات الشعار والألوان الافتراضية؟')) {
+            if (confirm('هل تريد استعادة جميع إعدادات الصورة والألوان الافتراضية؟')) {
                 siteSettings = { ...defaultSettings };
-                localStorage.setItem('shubaibi_mks_settings', JSON.stringify(siteSettings));
+                localStorage.setItem('shubaibi_mks_svg_settings', JSON.stringify(siteSettings));
                 applySettingsToPage(siteSettings);
                 populateAdminInputs();
                 alert('🔄 تمت استعادة الإعدادات الافتراضية.');
