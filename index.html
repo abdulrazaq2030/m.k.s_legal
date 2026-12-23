@@ -32,6 +32,12 @@ html
             font-family: var(--font-family);
         }
 
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
         body {
             background-color: var(--bg-color);
             background-size: cover;
@@ -54,10 +60,12 @@ html
             transition: background-color 0.3s ease;
         }
 
-        /* ترويسة صورة البانر فقط في أعلى الصفحة */
+        /* ترويسة صورة البانر بدون أي مسافة علوية أو حواف */
         header {
             background-color: var(--header-bg);
             width: 100%;
+            margin: 0;
+            padding: 0;
             text-align: center;
             border-bottom: 4px solid var(--secondary);
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
@@ -69,18 +77,18 @@ html
 
         .header-image-box {
             width: 100%;
+            margin: 0;
+            padding: 0;
             line-height: 0;
-            position: relative;
-            z-index: 1;
         }
 
         .header-logo-img {
             width: 100%;
-            max-width: 1250px;
             height: var(--logo-height);
-            object-fit: contain;
+            object-fit: cover;
             display: block;
-            margin: 0 auto;
+            margin: 0;
+            padding: 0;
         }
 
         .header-placeholder {
@@ -94,7 +102,7 @@ html
         .container {
             max-width: var(--container-width);
             width: 100%;
-            margin: 30px auto;
+            margin: 25px auto;
             padding: 0 20px;
             flex: 1;
         }
@@ -301,9 +309,9 @@ html
 <body>
 
 <div class="page-wrapper" id="pageWrapper">
-    <!-- الترويسة: صورة البانر فقط بدون أي كلام علوي -->
+    <!-- الترويسة: صورة البانر فقط بدون أي مسافة علوية -->
     <header id="mainHeader">
-        <div id="headerImageBox" class="header-image-box">
+        <div id="headerImageBox" class="header-image-box" style="display: none;">
             <img id="headerLogoImg" alt="صورة البانر العلوي" class="header-logo-img">
         </div>
         <div id="headerPlaceholder" class="header-placeholder">
@@ -312,7 +320,7 @@ html
     </header>
 
     <div class="container">
-        <!-- أزرار التبويب مع أيقونات قابلة للتعديل -->
+        <!-- أزرار التبويب -->
         <div class="tabs" id="mainTabs">
             <button class="tab-btn active" onclick="showSection('clientSection', this)">
                 <span id="clientTabIconDisplay">⚖️</span> <span id="clientTabTextDisplay">تقديم استشارة قانونية</span>
@@ -322,7 +330,7 @@ html
             </button>
         </div>
 
-        <!-- 1. قسم العميل (صفحة تسجيل الاستشارات بكافة أيقوناتها ومحتوياتها القابلة للتعديل) -->
+        <!-- 1. قسم العميل -->
         <div id="clientSection" class="card">
             <h2><span id="formIconDisplay">📝</span> <span id="formHeading">نموذج طلب استشارة قانونية</span></h2>
             <p id="formSubtitleDisplay" class="form-intro-text">يرجى تعبئة البيانات التالية بدقة وسيقوم فريقنا القانوني بمراجعة استفسارك والتواصل معك في أقرب وقت.</p>
@@ -391,6 +399,13 @@ html
                     <div class="form-group">
                         <label>ارتفاع صورة البانر: <span class="range-value" id="logoHeightVal">210px</span></label>
                         <input type="range" id="editLogoHeight" min="90" max="380" value="210" oninput="livePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>طريقة عرض الصورة داخل البانر:</label>
+                        <select id="editBannerFit" onchange="livePreview()">
+                            <option value="cover">ملء العرض بالكامل بدون حواف (Cover)</option>
+                            <option value="contain">إظهار الصورة كاملة بدون قص (Contain)</option>
+                        </select>
                     </div>
                     <div class="form-group">
                         <label>لون خلفية شريط البانر:</label>
@@ -629,6 +644,7 @@ html
         const defaultSettings = {
             topBannerImage: "",
             logoHeight: 210,
+            bannerFit: "cover",
             headerBgColor: "#1a2a44",
             title: "مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
             clientTabIcon: "⚖️",
@@ -701,6 +717,7 @@ html
 
             if (settings.topBannerImage && settings.topBannerImage.trim() !== "") {
                 logoImg.src = settings.topBannerImage;
+                logoImg.style.objectFit = settings.bannerFit || "cover";
                 imageBox.style.display = "block";
                 placeholderBox.style.display = "none";
             } else {
@@ -765,6 +782,7 @@ html
             document.getElementById('editTopBannerUrl').value = topImg.startsWith('data:') ? '' : topImg;
             document.getElementById('editLogoHeight').value = siteSettings.logoHeight;
             document.getElementById('logoHeightVal').innerText = siteSettings.logoHeight + 'px';
+            document.getElementById('editBannerFit').value = siteSettings.bannerFit || "cover";
             document.getElementById('editHeaderBgColor').value = siteSettings.headerBgColor;
 
             document.getElementById('editClientTabIcon').value = siteSettings.clientTabIcon;
@@ -816,6 +834,7 @@ html
             const temp = {
                 topBannerImage: currentBanner,
                 logoHeight: document.getElementById('editLogoHeight').value,
+                bannerFit: document.getElementById('editBannerFit').value,
                 headerBgColor: document.getElementById('editHeaderBgColor').value,
                 title: document.getElementById('editSiteTitle').value,
                 clientTabIcon: document.getElementById('editClientTabIcon').value,
@@ -880,7 +899,7 @@ html
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const maxWidth = 1100;
+                    const maxWidth = 1200;
                     const scale = img.width > maxWidth ? maxWidth / img.width : 1;
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
