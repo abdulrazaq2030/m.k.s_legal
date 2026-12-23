@@ -1,3 +1,4 @@
+html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -14,8 +15,7 @@
             --card-bg: #ffffff;
             --text-color: #2c3e50;
             --font-family: 'Tajawal', sans-serif;
-            --logo-height: 190px;
-            --title-size: 32px;
+            --logo-height: 210px;
             --body-size: 16px;
             --container-width: 1100px;
             --card-radius: 12px;
@@ -54,40 +54,20 @@
             transition: background-color 0.3s ease;
         }
 
+        /* ترويسة صورة البانر فقط في أعلى الصفحة */
         header {
             background-color: var(--header-bg);
-            color: #fff;
             width: 100%;
             text-align: center;
             border-bottom: 4px solid var(--secondary);
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             position: relative;
             overflow: hidden;
+            line-height: 0;
             transition: background-color 0.3s ease;
         }
 
-        .header-text-box {
-            padding: 28px 20px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header-text-box h1 {
-            font-size: var(--title-size);
-            font-weight: 800;
-            color: var(--secondary);
-            margin-bottom: 8px;
-        }
-
-        .header-text-box p {
-            font-size: 1.05em;
-            color: #e2e8f0;
-            max-width: 750px;
-            margin: 0 auto;
-        }
-
         .header-image-box {
-            display: none;
             width: 100%;
             line-height: 0;
             position: relative;
@@ -96,20 +76,19 @@
 
         .header-logo-img {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1250px;
             height: var(--logo-height);
             object-fit: contain;
             display: block;
             margin: 0 auto;
         }
 
-        .header-graphics {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0.1;
-            background-image: radial-gradient(var(--secondary) 1.5px, transparent 1.5px);
-            background-size: 35px 35px;
+        .header-placeholder {
+            padding: 35px 20px;
+            line-height: 1.6;
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.1em;
         }
 
         .container {
@@ -154,10 +133,16 @@
 
         .card h2 {
             color: var(--primary);
-            margin-bottom: 20px;
+            margin-bottom: 12px;
             padding-bottom: 10px;
             border-bottom: 1px solid #eee;
             font-size: 1.45em;
+        }
+
+        .form-intro-text {
+            color: #475569;
+            margin-bottom: 20px;
+            font-size: 0.98em;
         }
 
         .form-group { margin-bottom: 15px; }
@@ -222,7 +207,7 @@
 
         .admin-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 20px;
             margin-bottom: 30px;
         }
@@ -243,6 +228,7 @@
         }
 
         .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .icon-text-row { display: grid; grid-template-columns: 85px 1fr; gap: 8px; }
 
         .range-value {
             float: left;
@@ -315,43 +301,52 @@
 <body>
 
 <div class="page-wrapper" id="pageWrapper">
+    <!-- الترويسة: صورة البانر فقط بدون أي كلام علوي -->
     <header id="mainHeader">
-        <div id="headerGraphicsContainer"><div class="header-graphics"></div></div>
-        <div id="headerTextBox" class="header-text-box">
-            <h1><span id="siteIconDisplay">⚖️</span> <span id="siteTitle">مكتب محمد الشبيبي للاستشارات القانونية والمحاماة</span></h1>
-            <p id="siteDesc">نقدم لكم استشارات قانونية دقيقة وموثوقة على يد نخبة من المحامين والمستشارين المرخصين</p>
-        </div>
         <div id="headerImageBox" class="header-image-box">
-            <img id="headerLogoImg" alt="صورة ترويسة المكتب" class="header-logo-img">
+            <img id="headerLogoImg" alt="صورة البانر العلوي" class="header-logo-img">
+        </div>
+        <div id="headerPlaceholder" class="header-placeholder">
+            🏛️ قم برفع صورة البانر العلوي من لوحة تحكم الأدمن لتثبيتها هنا
         </div>
     </header>
 
     <div class="container">
+        <!-- أزرار التبويب مع أيقونات قابلة للتعديل -->
         <div class="tabs" id="mainTabs">
-            <button class="tab-btn active" onclick="showSection('clientSection', this)">تقديم استشارة قانونية</button>
-            <button class="tab-btn" onclick="showSection('adminLoginSection', this)">دخول الأدمن</button>
+            <button class="tab-btn active" onclick="showSection('clientSection', this)">
+                <span id="clientTabIconDisplay">⚖️</span> <span id="clientTabTextDisplay">تقديم استشارة قانونية</span>
+            </button>
+            <button class="tab-btn" onclick="showSection('adminLoginSection', this)">
+                <span id="adminTabIconDisplay">🔐</span> <span id="adminTabTextDisplay">دخول الأدمن</span>
+            </button>
         </div>
 
+        <!-- 1. قسم العميل (صفحة تسجيل الاستشارات بكافة أيقوناتها ومحتوياتها القابلة للتعديل) -->
         <div id="clientSection" class="card">
             <h2><span id="formIconDisplay">📝</span> <span id="formHeading">نموذج طلب استشارة قانونية</span></h2>
+            <p id="formSubtitleDisplay" class="form-intro-text">يرجى تعبئة البيانات التالية بدقة وسيقوم فريقنا القانوني بمراجعة استفسارك والتواصل معك في أقرب وقت.</p>
             <div id="successMsg" class="alert-success"></div>
             <form onsubmit="submitConsultation(event)">
                 <div class="form-group">
-                    <label>الاسم الكامل:</label>
+                    <label><span id="nameIconDisplay">👤</span> <span id="nameLabelDisplay">الاسم الكامل:</span></label>
                     <input type="text" id="clientName" placeholder="أدخل اسمك الثلاثي" required>
                 </div>
                 <div class="form-group">
-                    <label>رقم الجوال (واتساب):</label>
+                    <label><span id="phoneIconDisplay">📱</span> <span id="phoneLabelDisplay">رقم الجوال (واتساب):</span></label>
                     <input type="tel" id="clientPhone" placeholder="مثال: 05XXXXXXXX" required>
                 </div>
                 <div class="form-group">
-                    <label>موضوع الاستفسار القانوني:</label>
+                    <label><span id="topicIconDisplay">📄</span> <span id="topicLabelDisplay">موضوع الاستفسار القانوني:</span></label>
                     <textarea id="clientTopic" rows="5" placeholder="اشرح تفاصيل استشارتك القانونية بوضوح..." required></textarea>
                 </div>
-                <button type="submit" id="submitBtnText" class="btn">إرسال الاستشارة الآن</button>
+                <button type="submit" class="btn">
+                    <span id="submitBtnIconDisplay">📤</span> <span id="submitBtnText">إرسال الاستشارة الآن</span>
+                </button>
             </form>
         </div>
 
+        <!-- 2. قسم تسجيل دخول الأدمن -->
         <div id="adminLoginSection" class="card" style="display: none; max-width: 450px; margin: 0 auto;">
             <h2>🔐 تسجيل دخول الإدارة</h2>
             <form onsubmit="loginAdmin(event)">
@@ -367,6 +362,7 @@
             </form>
         </div>
 
+        <!-- 3. لوحة تحكم الأدمن الكاملة -->
         <div id="adminDashboard" class="card" style="display: none;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 15px;">
                 <div>
@@ -381,47 +377,96 @@
             </div>
 
             <div class="admin-grid">
+                <!-- 1. صورة البانر العلوية -->
                 <div class="admin-section">
-                    <h3>🏛️ تعديل الصورة العلوية في الصفحة</h3>
+                    <h3>🏛️ صورة البانر المثبتة في أعلى الصفحة</h3>
                     <div class="form-group">
-                        <label>رفع صورة علوية (شعار / بانر) من جهازك:</label>
+                        <label>رفع صورة البانر من جهازك:</label>
                         <input type="file" accept="image/*" onchange="uploadTopBannerImage(event)">
                     </div>
                     <div class="form-group">
-                        <label>أو وضع رابط مباشر للصورة العلوية (URL):</label>
+                        <label>أو رابط مباشر لصورة البانر (URL):</label>
                         <input type="url" id="editTopBannerUrl" placeholder="https://example.com" oninput="livePreview()">
                     </div>
                     <div class="form-group">
-                        <label>ارتفاع الصورة العلوية: <span class="range-value" id="logoHeightVal">190px</span></label>
-                        <input type="range" id="editLogoHeight" min="80" max="350" value="190" oninput="livePreview()">
+                        <label>ارتفاع صورة البانر: <span class="range-value" id="logoHeightVal">210px</span></label>
+                        <input type="range" id="editLogoHeight" min="90" max="380" value="210" oninput="livePreview()">
                     </div>
                     <div class="form-group">
-                        <label>لون خلفية الشريط العلوي:</label>
+                        <label>لون خلفية شريط البانر:</label>
                         <input type="color" id="editHeaderBgColor" value="#1a2a44" oninput="livePreview()">
                     </div>
-                    <button type="button" class="btn btn-sm btn-danger" onclick="clearTopBannerImage()">🗑️ إزالة الصورة والعودة للنص</button>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="clearTopBannerImage()">🗑️ إزالة صورة البانر</button>
                 </div>
 
+                <!-- 2. تعديل كافة أيقونات ومحتويات صفحة تسجيل الاستشارات -->
                 <div class="admin-section">
-                    <h3>✍️ تعديل الكتابة ونصوص الصفحة</h3>
+                    <h3>📝 أيقونات ومحتويات صفحة تسجيل الاستشارات</h3>
                     <div class="form-group">
-                        <label>اسم المكتب (يظهر عند عدم وجود صورة علوية):</label>
-                        <input type="text" id="editSiteTitle" oninput="livePreview()">
+                        <label>أيقونة وعنوان النموذج الرئيسي:</label>
+                        <div class="icon-text-row">
+                            <input type="text" id="editFormIcon" placeholder="📝" style="text-align:center;" oninput="livePreview()">
+                            <input type="text" id="editFormHeading" oninput="livePreview()">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>الوصف الترحيبي أسفل العنوان:</label>
-                        <textarea id="editSiteDesc" rows="2" oninput="livePreview()"></textarea>
+                        <label>النص التوضيحي أسفل عنوان النموذج:</label>
+                        <textarea id="editFormSubtitle" rows="2" oninput="livePreview()"></textarea>
                     </div>
                     <div class="form-group">
-                        <label>عنوان نموذج الاستشارة للعميل:</label>
-                        <input type="text" id="editFormHeading" oninput="livePreview()">
+                        <label>أيقونة وتسمية حقل (الاسم):</label>
+                        <div class="icon-text-row">
+                            <input type="text" id="editNameIcon" placeholder="👤" style="text-align:center;" oninput="livePreview()">
+                            <input type="text" id="editNameLabel" oninput="livePreview()">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>نص زر إرسال الاستشارة:</label>
-                        <input type="text" id="editSubmitBtnText" oninput="livePreview()">
+                        <label>النص الإرشادي داخل حقل الاسم:</label>
+                        <input type="text" id="editNamePlaceholder" oninput="livePreview()">
                     </div>
                     <div class="form-group">
-                        <label>رسالة التأكيد بعد إرسال الاستشارة:</label>
+                        <label>أيقونة وتسمية حقل (الجوال):</label>
+                        <div class="icon-text-row">
+                            <input type="text" id="editPhoneIcon" placeholder="📱" style="text-align:center;" oninput="livePreview()">
+                            <input type="text" id="editPhoneLabel" oninput="livePreview()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>النص الإرشادي داخل حقل الجوال:</label>
+                        <input type="text" id="editPhonePlaceholder" oninput="livePreview()">
+                    </div>
+                </div>
+
+                <!-- 3. متابعة تعديل محتويات النموذج والأزرار والتذييل -->
+                <div class="admin-section">
+                    <h3>✨ محتوى الاستفسار والأزرار والتذييل</h3>
+                    <div class="form-group">
+                        <label>أيقونة وتسمية حقل (موضوع الاستفسار):</label>
+                        <div class="icon-text-row">
+                            <input type="text" id="editTopicIcon" placeholder="📄" style="text-align:center;" oninput="livePreview()">
+                            <input type="text" id="editTopicLabel" oninput="livePreview()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>النص الإرشادي داخل مربع الاستفسار:</label>
+                        <input type="text" id="editTopicPlaceholder" oninput="livePreview()">
+                    </div>
+                    <div class="form-group">
+                        <label>أيقونة ونص زر إرسال الاستشارة:</label>
+                        <div class="icon-text-row">
+                            <input type="text" id="editSubmitBtnIcon" placeholder="📤" style="text-align:center;" oninput="livePreview()">
+                            <input type="text" id="editSubmitBtnText" oninput="livePreview()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>أيقونة ونص زر تبويب العميل:</label>
+                        <div class="icon-text-row">
+                            <input type="text" id="editClientTabIcon" placeholder="⚖️" style="text-align:center;" oninput="livePreview()">
+                            <input type="text" id="editClientTabText" oninput="livePreview()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>رسالة التأكيد بعد إرسال العميل:</label>
                         <input type="text" id="editSuccessAlert">
                     </div>
                     <div class="form-group">
@@ -430,6 +475,7 @@
                     </div>
                 </div>
 
+                <!-- 4. ألوان الصفحة والخلفية والخطوط -->
                 <div class="admin-section">
                     <h3>🎨 ألوان الصفحة والخلفية والخطوط</h3>
                     <div class="two-cols">
@@ -469,8 +515,13 @@
                             <input type="range" id="editContainerWidth" min="700" max="1400" step="10" value="1100" oninput="livePreview()">
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label>عنوان تبويب المتصفح (Title):</label>
+                        <input type="text" id="editSiteTitle" oninput="livePreview()">
+                    </div>
                 </div>
 
+                <!-- 5. إعدادات الواتساب وحساب الأدمن -->
                 <div class="admin-section">
                     <h3>💬 إعدادات الواتساب وحساب الأدمن</h3>
                     <div class="form-group">
@@ -573,15 +624,28 @@
     </div>
 
     <script>
-        const FIREBASE_DB_URL = "https://mkslegal-default-rtdb.firebaseio.com";
+        const FIREBASE_DB_URL = "https://firebaseio.com";
 
         const defaultSettings = {
             topBannerImage: "",
-            logoHeight: 190,
+            logoHeight: 210,
             headerBgColor: "#1a2a44",
             title: "مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
-            desc: "نقدم لكم استشارات قانونية دقيقة وموثوقة على يد نخبة من المحامين والمستشارين المرخصين",
+            clientTabIcon: "⚖️",
+            clientTabText: "تقديم استشارة قانونية",
+            formIcon: "📝",
             formHeading: "نموذج طلب استشارة قانونية",
+            formSubtitle: "يرجى تعبئة البيانات التالية بدقة وسيقوم فريقنا القانوني بمراجعة استفسارك والتواصل معك في أقرب وقت.",
+            nameIcon: "👤",
+            nameLabel: "الاسم الكامل:",
+            namePlaceholder: "أدخل اسمك الثلاثي",
+            phoneIcon: "📱",
+            phoneLabel: "رقم الجوال (واتساب):",
+            phonePlaceholder: "مثال: 05XXXXXXXX",
+            topicIcon: "📄",
+            topicLabel: "موضوع الاستفسار القانوني:",
+            topicPlaceholder: "اشرح تفاصيل استشارتك القانونية بوضوح...",
+            submitBtnIcon: "📤",
             submitBtnText: "إرسال الاستشارة الآن",
             successAlert: "✅ تم إرسال استفسارك القانوني بنجاح! سيتواصل معك مكتب محمد الشبيبي قريباً.",
             footerText: "جميع الحقوق محفوظة © مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
@@ -604,18 +668,12 @@
         async function loadCloudData() {
             try {
                 const res = await fetch(`${FIREBASE_DB_URL}/mks_data.json`);
-                if (!res.ok) {
-                    throw new Error("تأكد من تفعيل قواعد القراءة والكتابة في Firebase");
-                }
+                if (!res.ok) throw new Error("تأكد من تفعيل قواعد القراءة والكتابة في Firebase");
                 const data = await res.json();
 
                 if (data) {
-                    if (data.settings) {
-                        siteSettings = { ...defaultSettings, ...data.settings };
-                    }
-                    if (data.adminCreds) {
-                        adminCreds = data.adminCreds;
-                    }
+                    if (data.settings) siteSettings = { ...defaultSettings, ...data.settings };
+                    if (data.adminCreds) adminCreds = data.adminCreds;
                     if (data.consultations) {
                         consultationsList = Object.keys(data.consultations).map(key => ({
                             ...data.consultations[key],
@@ -637,24 +695,48 @@
         }
 
         function applySettingsToPage(settings) {
-            const textBox = document.getElementById('headerTextBox');
             const imageBox = document.getElementById('headerImageBox');
+            const placeholderBox = document.getElementById('headerPlaceholder');
             const logoImg = document.getElementById('headerLogoImg');
 
             if (settings.topBannerImage && settings.topBannerImage.trim() !== "") {
                 logoImg.src = settings.topBannerImage;
                 imageBox.style.display = "block";
-                textBox.style.display = "none";
+                placeholderBox.style.display = "none";
             } else {
                 logoImg.src = "";
                 imageBox.style.display = "none";
-                textBox.style.display = "block";
+                placeholderBox.style.display = "block";
             }
 
             document.title = settings.title;
-            document.getElementById('siteTitle').innerText = settings.title;
-            document.getElementById('siteDesc').innerText = settings.desc;
+            document.getElementById('clientTabIconDisplay').innerText = settings.clientTabIcon;
+            document.getElementById('clientTabTextDisplay').innerText = settings.clientTabText;
+
+            document.getElementById('formIconDisplay').innerText = settings.formIcon;
             document.getElementById('formHeading').innerText = settings.formHeading;
+
+            const subEl = document.getElementById('formSubtitleDisplay');
+            if (settings.formSubtitle && settings.formSubtitle.trim() !== "") {
+                subEl.style.display = "block";
+                subEl.innerText = settings.formSubtitle;
+            } else {
+                subEl.style.display = "none";
+            }
+
+            document.getElementById('nameIconDisplay').innerText = settings.nameIcon;
+            document.getElementById('nameLabelDisplay').innerText = settings.nameLabel;
+            document.getElementById('clientName').placeholder = settings.namePlaceholder;
+
+            document.getElementById('phoneIconDisplay').innerText = settings.phoneIcon;
+            document.getElementById('phoneLabelDisplay').innerText = settings.phoneLabel;
+            document.getElementById('clientPhone').placeholder = settings.phonePlaceholder;
+
+            document.getElementById('topicIconDisplay').innerText = settings.topicIcon;
+            document.getElementById('topicLabelDisplay').innerText = settings.topicLabel;
+            document.getElementById('clientTopic').placeholder = settings.topicPlaceholder;
+
+            document.getElementById('submitBtnIconDisplay').innerText = settings.submitBtnIcon;
             document.getElementById('submitBtnText').innerText = settings.submitBtnText;
             document.getElementById('siteFooter').innerText = settings.footerText;
 
@@ -685,12 +767,29 @@
             document.getElementById('logoHeightVal').innerText = siteSettings.logoHeight + 'px';
             document.getElementById('editHeaderBgColor').value = siteSettings.headerBgColor;
 
-            document.getElementById('editSiteTitle').value = siteSettings.title;
-            document.getElementById('editSiteDesc').value = siteSettings.desc;
+            document.getElementById('editClientTabIcon').value = siteSettings.clientTabIcon;
+            document.getElementById('editClientTabText').value = siteSettings.clientTabText;
+            document.getElementById('editFormIcon').value = siteSettings.formIcon;
             document.getElementById('editFormHeading').value = siteSettings.formHeading;
+            document.getElementById('editFormSubtitle').value = siteSettings.formSubtitle;
+
+            document.getElementById('editNameIcon').value = siteSettings.nameIcon;
+            document.getElementById('editNameLabel').value = siteSettings.nameLabel;
+            document.getElementById('editNamePlaceholder').value = siteSettings.namePlaceholder;
+
+            document.getElementById('editPhoneIcon').value = siteSettings.phoneIcon;
+            document.getElementById('editPhoneLabel').value = siteSettings.phoneLabel;
+            document.getElementById('editPhonePlaceholder').value = siteSettings.phonePlaceholder;
+
+            document.getElementById('editTopicIcon').value = siteSettings.topicIcon;
+            document.getElementById('editTopicLabel').value = siteSettings.topicLabel;
+            document.getElementById('editTopicPlaceholder').value = siteSettings.topicPlaceholder;
+
+            document.getElementById('editSubmitBtnIcon').value = siteSettings.submitBtnIcon;
             document.getElementById('editSubmitBtnText').value = siteSettings.submitBtnText;
             document.getElementById('editSuccessAlert').value = siteSettings.successAlert;
             document.getElementById('editFooterText').value = siteSettings.footerText;
+            document.getElementById('editSiteTitle').value = siteSettings.title;
 
             document.getElementById('editPrimaryColor').value = siteSettings.primaryColor;
             document.getElementById('editSecondaryColor').value = siteSettings.secondaryColor;
@@ -719,8 +818,21 @@
                 logoHeight: document.getElementById('editLogoHeight').value,
                 headerBgColor: document.getElementById('editHeaderBgColor').value,
                 title: document.getElementById('editSiteTitle').value,
-                desc: document.getElementById('editSiteDesc').value,
+                clientTabIcon: document.getElementById('editClientTabIcon').value,
+                clientTabText: document.getElementById('editClientTabText').value,
+                formIcon: document.getElementById('editFormIcon').value,
                 formHeading: document.getElementById('editFormHeading').value,
+                formSubtitle: document.getElementById('editFormSubtitle').value,
+                nameIcon: document.getElementById('editNameIcon').value,
+                nameLabel: document.getElementById('editNameLabel').value,
+                namePlaceholder: document.getElementById('editNamePlaceholder').value,
+                phoneIcon: document.getElementById('editPhoneIcon').value,
+                phoneLabel: document.getElementById('editPhoneLabel').value,
+                phonePlaceholder: document.getElementById('editPhonePlaceholder').value,
+                topicIcon: document.getElementById('editTopicIcon').value,
+                topicLabel: document.getElementById('editTopicLabel').value,
+                topicPlaceholder: document.getElementById('editTopicPlaceholder').value,
+                submitBtnIcon: document.getElementById('editSubmitBtnIcon').value,
                 submitBtnText: document.getElementById('editSubmitBtnText').value,
                 successAlert: document.getElementById('editSuccessAlert').value,
                 footerText: document.getElementById('editFooterText').value,
@@ -751,7 +863,7 @@
                     body: JSON.stringify(siteSettings)
                 });
                 if (res.ok) {
-                    alert('✅ تم نشر التعديلات والصورة العلوية بنجاح! ستظهر الآن لجميع الأجهزة التي تفتح الرابط.');
+                    alert('✅ تم حفظ ونشر كافة التعديلات والأيقونات بنجاح! ستظهر الآن لجميع الأجهزة.');
                 } else {
                     alert('⚠️ لم يتم الحفظ! تأكد من فتح تبويب Rules في Firebase وجعل القراءة والكتابة true.');
                 }
@@ -768,14 +880,14 @@
                 const img = new Image();
                 img.onload = function() {
                     const canvas = document.createElement('canvas');
-                    const maxWidth = 1000;
+                    const maxWidth = 1100;
                     const scale = img.width > maxWidth ? maxWidth / img.width : 1;
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-                    siteSettings.topBannerImage = canvas.toDataURL('image/webp', 0.82);
+                    siteSettings.topBannerImage = canvas.toDataURL('image/webp', 0.85);
                     document.getElementById('editTopBannerUrl').value = '';
                     applySettingsToPage(siteSettings);
                     saveSettingsToCloud();
@@ -793,7 +905,7 @@
         }
 
         async function resetDefaultSettings() {
-            if (confirm('هل تريد استعادة جميع الإعدادات الافتراضية؟')) {
+            if (confirm('هل تريد استعادة جميع الإعدادات والأيقونات الافتراضية؟')) {
                 siteSettings = { ...defaultSettings };
                 applySettingsToPage(siteSettings);
                 populateAdminInputs();
@@ -997,3 +1109,4 @@
     </script>
 </body>
 </html>
+Use code with caution.
