@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مكتب محمد الشبيبي للاستشارات القانونية</title>
+    <title>مكتب محمد الشبيبي للاستشارات القانونية والمحاماة</title>
+    <!-- تم تصحيح رابط خطوط جوجل العربية -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
+    
     <style>
         :root {
             --primary: #1a2a44;
@@ -19,9 +23,9 @@
             --body-size: 16px;
             --container-width: 1100px;
             --card-radius: 12px;
-            --bg-overlay-opacity: 0.88;
-            --danger: #d9534f;
-            --success: #28a745;
+            --bg-overlay-opacity: 0.90;
+            --danger: #dc2626;
+            --success: #16a34a;
             --whatsapp-dark: #128C7E;
         }
 
@@ -60,14 +64,14 @@
             width: 100%;
             text-align: center;
             border-bottom: 4px solid var(--secondary);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.18);
             position: relative;
             overflow: hidden;
             transition: background-color 0.3s ease;
         }
 
         .header-text-box {
-            padding: 28px 20px;
+            padding: 32px 20px;
             position: relative;
             z-index: 1;
         }
@@ -76,11 +80,12 @@
             font-size: var(--title-size);
             font-weight: 800;
             color: var(--secondary);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
 
         .header-text-box p {
-            font-size: 1.05em;
+            font-size: 1.08em;
             color: #e2e8f0;
             max-width: 750px;
             margin: 0 auto;
@@ -107,7 +112,7 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
-            opacity: 0.1;
+            opacity: 0.12;
             background-image: radial-gradient(var(--secondary) 1.5px, transparent 1.5px);
             background-size: 35px 35px;
         }
@@ -125,6 +130,7 @@
             justify-content: center;
             gap: 15px;
             margin-bottom: 25px;
+            flex-wrap: wrap;
         }
 
         .tab-btn {
@@ -136,31 +142,43 @@
             font-weight: 700;
             border-radius: var(--card-radius);
             cursor: pointer;
-            transition: 0.3s;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
         }
 
         .tab-btn.active {
             background: var(--primary);
             color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(26, 42, 68, 0.2);
         }
 
         .card {
             background: var(--card-bg);
-            padding: 30px;
+            padding: 32px;
             border-radius: var(--card-radius);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
             border-top: 4px solid var(--primary);
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .card h2 {
             color: var(--primary);
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f1f5f9;
             font-size: 1.45em;
         }
 
-        .form-group { margin-bottom: 15px; }
+        .form-group { margin-bottom: 16px; }
 
         label {
             display: block;
@@ -172,18 +190,18 @@
 
         input, textarea, select {
             width: 100%;
-            padding: 11px 12px;
+            padding: 12px 14px;
             border: 1.5px solid #cbd5e1;
             border-radius: 8px;
             font-size: 1em;
             color: var(--text-color);
             background: #fff;
-            transition: 0.3s;
+            transition: 0.25s;
         }
 
         input[type="color"] { height: 44px; padding: 4px; cursor: pointer; }
         input[type="range"] { padding: 0; cursor: pointer; }
-        input[type="checkbox"] { width: auto; margin-left: 8px; transform: scale(1.2); }
+        input[type="checkbox"] { width: auto; margin-left: 8px; transform: scale(1.25); }
 
         input:focus, textarea:focus, select:focus {
             outline: none;
@@ -201,10 +219,11 @@
             border-radius: 8px;
             cursor: pointer;
             width: 100%;
-            transition: 0.3s;
+            transition: all 0.25s ease;
         }
 
-        .btn:hover { opacity: 0.92; }
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .btn-gold { background: var(--secondary); color: #1a2a44; }
         .btn-wa { background: var(--whatsapp-dark); color: #fff; }
         .btn-danger { background: var(--danger); color: #fff; }
@@ -212,8 +231,8 @@
         .btn-secondary { background: #64748b; color: #fff; }
 
         .btn-sm {
-            padding: 6px 11px;
-            font-size: 0.85em;
+            padding: 7px 13px;
+            font-size: 0.88em;
             width: auto;
             margin: 2px;
             display: inline-block;
@@ -249,7 +268,7 @@
             font-weight: 800;
             color: #fff;
             background: var(--primary);
-            padding: 1px 8px;
+            padding: 1px 9px;
             border-radius: 12px;
             font-size: 0.82em;
         }
@@ -258,28 +277,31 @@
             display: inline-block;
             background: #dcfce7;
             color: #166534;
-            padding: 5px 12px;
+            padding: 5px 14px;
             border-radius: 20px;
             font-size: 0.85em;
             font-weight: 700;
             border: 1px solid #86efac;
+            margin-top: 6px;
         }
 
-        .table-responsive { overflow-x: auto; margin-top: 15px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 12px; border: 1px solid #e2e8f0; text-align: right; vertical-align: top; }
-        th { background: var(--primary); color: #fff; }
+        .table-responsive { overflow-x: auto; margin-top: 15px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; text-align: right; vertical-align: top; }
+        th { background: var(--primary); color: #fff; white-space: nowrap; }
         tr:nth-child(even) { background: #f8fafc; }
+        tr:hover { background: #f1f5f9; }
 
-        .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.85em; font-weight: 700; }
-        .badge-new { background: #fef3c7; color: #92400e; }
-        .badge-done { background: #d1fae5; color: #065f46; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.82em; font-weight: 700; }
+        .badge-new { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .badge-done { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
 
         .modal {
             display: none;
             position: fixed;
             inset: 0;
             background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(3px);
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -288,27 +310,34 @@
 
         .modal-content {
             background: #fff;
-            padding: 25px;
+            padding: 26px;
             border-radius: 12px;
             width: 100%;
-            max-width: 550px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            max-width: 560px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
             max-height: 92vh;
             overflow-y: auto;
+            animation: fadeIn 0.25s ease;
         }
 
         .wa-box { background: #ecfdf5; border: 1.5px solid #6ee7b7; padding: 12px; border-radius: 8px; margin-bottom: 15px; }
-        .sender-info-tag { background: #e0f2fe; color: #0369a1; padding: 8px 12px; border-radius: 6px; font-size: 0.9em; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; }
-        .alert-success { background: #d1fae5; color: #065f46; padding: 15px; border-radius: 8px; margin-bottom: 15px; font-weight: 700; display: none; }
+        .sender-info-tag { background: #e0f2fe; color: #0369a1; padding: 9px 14px; border-radius: 6px; font-size: 0.9em; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+        .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; padding: 15px; border-radius: 8px; margin-bottom: 18px; font-weight: 700; display: none; }
 
         footer {
             background: var(--primary);
             color: #e2e8f0;
             text-align: center;
-            padding: 18px;
+            padding: 20px;
             margin-top: 40px;
-            border-top: 3px solid var(--secondary);
+            border-top: 4px solid var(--secondary);
             font-size: 0.95em;
+        }
+
+        @media (max-width: 600px) {
+            .two-cols { grid-template-columns: 1fr; }
+            .card { padding: 20px; }
+            .header-text-box h1 { font-size: 24px; }
         }
     </style>
 </head>
@@ -332,6 +361,7 @@
             <button class="tab-btn" onclick="showSection('adminLoginSection', this)">دخول الأدمن</button>
         </div>
 
+        <!-- قسم العميل -->
         <div id="clientSection" class="card">
             <h2><span id="formIconDisplay">📝</span> <span id="formHeading">نموذج طلب استشارة قانونية</span></h2>
             <div id="successMsg" class="alert-success"></div>
@@ -352,6 +382,7 @@
             </form>
         </div>
 
+        <!-- قسم تسجيل دخول الإدارة -->
         <div id="adminLoginSection" class="card" style="display: none; max-width: 450px; margin: 0 auto;">
             <h2>🔐 تسجيل دخول الإدارة</h2>
             <form onsubmit="loginAdmin(event)">
@@ -367,13 +398,14 @@
             </form>
         </div>
 
+        <!-- لوحة تحكم الأدمن -->
         <div id="adminDashboard" class="card" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid #eee; padding-bottom: 15px;">
                 <div>
                     <h2 style="margin: 0; border: none; padding: 0;">⚖️ لوحة تحكم الأدمن</h2>
                     <span class="cloud-badge" id="cloudStatusBadge">☁️ جاري الاتصال بالسحابة...</span>
                 </div>
-                <div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
                     <button class="btn btn-sm btn-gold" onclick="saveSettingsToCloud()">💾 حفظ ونشر التعديلات للجميع</button>
                     <button class="btn btn-sm btn-secondary" onclick="resetDefaultSettings()">🔄 استعادة الافتراضي</button>
                     <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">تسجيل خروج</button>
@@ -381,6 +413,7 @@
             </div>
 
             <div class="admin-grid">
+                <!-- إعدادات الترويسة -->
                 <div class="admin-section">
                     <h3>🏛️ تعديل الصورة العلوية في الصفحة</h3>
                     <div class="form-group">
@@ -402,6 +435,7 @@
                     <button type="button" class="btn btn-sm btn-danger" onclick="clearTopBannerImage()">🗑️ إزالة الصورة والعودة للنص</button>
                 </div>
 
+                <!-- إعدادات النصوص -->
                 <div class="admin-section">
                     <h3>✍️ تعديل الكتابة ونصوص الصفحة</h3>
                     <div class="form-group">
@@ -430,6 +464,7 @@
                     </div>
                 </div>
 
+                <!-- إعدادات الألوان والخطوط -->
                 <div class="admin-section">
                     <h3>🎨 ألوان الصفحة والخلفية والخطوط</h3>
                     <div class="two-cols">
@@ -458,10 +493,10 @@
                         <div class="form-group">
                             <label>نوع الخط:</label>
                             <select id="editFontFamily" onchange="livePreview()">
-                                <option value="'Tajawal', sans-serif">تجوّل</option>
-                                <option value="'Cairo', sans-serif">كايرو</option>
-                                <option value="'Almarai', sans-serif">المراعي</option>
-                                <option value="'Amiri', serif">أميري</option>
+                                <option value="'Tajawal', sans-serif">تجوّل (Tajawal)</option>
+                                <option value="'Cairo', sans-serif">كايرو (Cairo)</option>
+                                <option value="'Almarai', sans-serif">المراعي (Almarai)</option>
+                                <option value="'Amiri', serif">أميري (Amiri)</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -471,6 +506,7 @@
                     </div>
                 </div>
 
+                <!-- إعدادات الواتساب والأمان -->
                 <div class="admin-section">
                     <h3>💬 إعدادات الواتساب وحساب الأدمن</h3>
                     <div class="form-group">
@@ -500,7 +536,8 @@
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <!-- جدول الاستشارات -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 10px;">
                 <h3 style="color: var(--primary); margin: 0;">📋 قائمة الاستشارات الواردة (<span id="totalCount">0</span>)</h3>
                 <button type="button" class="btn btn-sm btn-secondary" onclick="loadCloudData()">🔄 تحديث القائمة</button>
             </div>
@@ -517,7 +554,9 @@
                             <th>الإجراءات</th>
                         </tr>
                     </thead>
-                    <tbody id="consultationsTableBody"></tbody>
+                    <tbody id="consultationsTableBody">
+                        <tr><td colspan="7" style="text-align:center;">جاري تحميل البيانات...</td></tr>
+                    </tbody>
                 </table>
             </div>
         </div>
@@ -528,472 +567,516 @@
     </footer>
 </div>
 
-    <div id="editModal" class="modal">
-        <div class="modal-content">
-            <h3 style="color: var(--primary); margin-bottom: 12px;">💬 الرد على العميل وإرسال واتساب</h3>
-            <div class="sender-info-tag">
-                <span>📱 رقم المكتب المرسل:</span>
-                <span dir="ltr" id="displaySenderNumber">+966567399387</span>
-            </div>
-            <input type="hidden" id="editKey">
-            <div class="form-group">
-                <label>اسم العميل:</label>
-                <input type="text" id="editClientName">
-            </div>
-            <div class="form-group">
-                <label>رقم جوال العميل:</label>
-                <input type="text" id="editClientPhone" dir="ltr" style="text-align: right;">
-            </div>
-            <div class="form-group">
-                <label>موضوع الاستفسار:</label>
-                <textarea id="editClientTopic" rows="2"></textarea>
-            </div>
-            <div class="form-group">
-                <label>حالة الاستشارة:</label>
-                <select id="editStatus">
-                    <option value="قيد المراجعة">قيد المراجعة</option>
-                    <option value="تم الرد والتواصل">تم الرد والتواصل</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>نص الرد القانوني للعميل:</label>
-                <textarea id="editAdminNote" rows="4" placeholder="اكتب الرد القانوني على استفسار العميل هنا..."></textarea>
-            </div>
-            <div class="wa-box">
-                <label style="display: flex; align-items: center; cursor: pointer; margin-bottom: 0; color: #065f46;">
-                    <input type="checkbox" id="sendWaCheckbox" checked>
-                    🚀 إرسال الرد عبر واتساب إلى رقم العميل فور الحفظ
-                </label>
-            </div>
-            <div style="display: flex; gap: 10px;">
-                <button class="btn btn-wa" onclick="saveAndSendWhatsApp()">💾 حفظ وإرسال إلى واتساب العميل</button>
-                <button class="btn btn-danger" style="width: 32%;" onclick="closeModal()">إلغاء</button>
-            </div>
+<!-- نافذة الرد وإرسال الواتساب -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3 style="color: var(--primary); margin-bottom: 12px;">💬 الرد على العميل وإرسال واتساب</h3>
+        <div class="sender-info-tag">
+            <span>📱 رقم المكتب المرسل:</span>
+            <span dir="ltr" id="displaySenderNumber">+966567399387</span>
+        </div>
+        <input type="hidden" id="editKey">
+        <div class="form-group">
+            <label>اسم العميل:</label>
+            <input type="text" id="editClientName">
+        </div>
+        <div class="form-group">
+            <label>رقم جوال العميل:</label>
+            <input type="text" id="editClientPhone" dir="ltr" style="text-align: right;">
+        </div>
+        <div class="form-group">
+            <label>موضوع الاستفسار:</label>
+            <textarea id="editClientTopic" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+            <label>حالة الاستشارة:</label>
+            <select id="editStatus">
+                <option value="قيد المراجعة">قيد المراجعة</option>
+                <option value="تم الرد والتواصل">تم الرد والتواصل</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>نص الرد القانوني للعميل:</label>
+            <textarea id="editAdminNote" rows="4" placeholder="اكتب الرد القانوني على استفسار العميل هنا..."></textarea>
+        </div>
+        <div class="wa-box">
+            <label style="display: flex; align-items: center; cursor: pointer; margin-bottom: 0; color: #065f46;">
+                <input type="checkbox" id="sendWaCheckbox" checked>
+                🚀 إرسال الرد عبر واتساب إلى رقم العميل فور الحفظ
+            </label>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-wa" onclick="saveAndSendWhatsApp()">💾 حفظ وإرسال إلى واتساب العميل</button>
+            <button class="btn btn-danger" style="width: 32%;" onclick="closeModal()">إلغاء</button>
         </div>
     </div>
+</div>
 
-    <script>
-        const FIREBASE_DB_URL = "https://mkslegal-default-rtdb.firebaseio.com";
+<script>
+    const FIREBASE_DB_URL = "https://firebaseio.com";
 
-        const defaultSettings = {
-            topBannerImage: "",
-            logoHeight: 190,
-            headerBgColor: "#1a2a44",
-            title: "مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
-            desc: "نقدم لكم استشارات قانونية دقيقة وموثوقة على يد نخبة من المحامين والمستشارين المرخصين",
-            formHeading: "نموذج طلب استشارة قانونية",
-            submitBtnText: "إرسال الاستشارة الآن",
-            successAlert: "✅ تم إرسال استفسارك القانوني بنجاح! سيتواصل معك مكتب محمد الشبيبي قريباً.",
-            footerText: "جميع الحقوق محفوظة © مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
-            officeWhatsapp: "+966567399387",
-            waGreeting: "السلام عليكم ورحمة الله وبركاته، حياك الله أخي/أختي",
-            waSignature: "مع تحيات مكتب محمد الشبيبي للاستشارات القانونية والمحاماة ⚖️\nللتواصل المباشر: +966567399387",
-            primaryColor: "#1a2a44",
-            secondaryColor: "#c59b27",
-            bgColor: "#f4f6f9",
-            cardBgColor: "#ffffff",
-            bgImage: "",
-            fontFamily: "'Tajawal', sans-serif",
-            containerWidth: 1100
+    const defaultSettings = {
+        topBannerImage: "",
+        logoHeight: 190,
+        headerBgColor: "#1a2a44",
+        title: "مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
+        desc: "نقدم لكم استشارات قانونية دقيقة وموثوقة على يد نخبة من المحامين والمستشارين المرخصين",
+        formHeading: "نموذج طلب استشارة قانونية",
+        submitBtnText: "إرسال الاستشارة الآن",
+        successAlert: "✅ تم استلام استشارتكم بنجاح! سيتواصل معكم المستشار القانوني قريباً عبر الواتساب.",
+        footerText: "جميع الحقوق محفوظة © مكتب محمد الشبيبي للاستشارات القانونية والمحاماة",
+        primaryColor: "#1a2a44",
+        secondaryColor: "#c59b27",
+        bgColor: "#f4f6f9",
+        cardBgColor: "#ffffff",
+        bgImageUrl: "",
+        fontFamily: "'Tajawal', sans-serif",
+        containerWidth: 1100,
+        officeWhatsapp: "+966567399387",
+        waGreeting: "السلام عليكم ورحمة الله وبركاته،\nمرحباً بك أستاذ/ة {name} في مكتب محمد الشبيبي للاستشارات القانونية والمحاماة.\nبخصوص استفسارك القانوني:",
+        waSignature: "مع خالص التحية،\nمكتب محمد الشبيبي للاستشارات القانونية والمحاماة ⚖️",
+        adminUser: "admin",
+        adminPass: "123456"
+    };
+
+    let currentSettings = { ...defaultSettings };
+    let consultationsData = {};
+
+    // تهيئة التطبيق عند تحميل الصفحة
+    window.addEventListener("DOMContentLoaded", async () => {
+        // تحميل الإعدادات المحلية أولاً لسرعة العرض
+        const cachedSettings = localStorage.getItem("shubaibi_settings");
+        if (cachedSettings) {
+            currentSettings = { ...defaultSettings, ...JSON.parse(cachedSettings) };
+            applySettingsToUI(currentSettings);
+        }
+
+        // جلب أحدث الإعدادات من السحابة
+        await fetchCloudSettings();
+
+        // التحقق من حالة تسجيل دخول الأدمن
+        if (sessionStorage.getItem("shubaibi_admin_logged") === "true") {
+            openAdminDashboard();
+        }
+    });
+
+    // التنقل بين الأقسام
+    function showSection(sectionId, btnElement) {
+        document.getElementById("clientSection").style.display = "none";
+        document.getElementById("adminLoginSection").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "none";
+
+        document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+        if (btnElement) btnElement.classList.add("active");
+
+        document.getElementById(sectionId).style.display = "block";
+    }
+
+    // تطبيق الإعدادات على عناصر الصفحة
+    function applySettingsToUI(s) {
+        const root = document.documentElement.style;
+        root.setProperty("--primary", s.primaryColor);
+        root.setProperty("--secondary", s.secondaryColor);
+        root.setProperty("--header-bg", s.headerBgColor);
+        root.setProperty("--bg-color", s.bgColor);
+        root.setProperty("--card-bg", s.cardBgColor);
+        root.setProperty("--font-family", s.fontFamily);
+        root.setProperty("--logo-height", s.logoHeight + "px");
+        root.setProperty("--container-width", s.containerWidth + "px");
+
+        // خلفية الصفحة
+        if (s.bgImageUrl && s.bgImageUrl.trim() !== "") {
+            document.body.style.backgroundImage = `url('${s.bgImageUrl.trim()}')`;
+        } else {
+            document.body.style.backgroundImage = "none";
+        }
+
+        // الترويسة (صورة أو نص)
+        const headerTextBox = document.getElementById("headerTextBox");
+        const headerImageBox = document.getElementById("headerImageBox");
+        const headerLogoImg = document.getElementById("headerLogoImg");
+
+        if (s.topBannerImage && s.topBannerImage.trim() !== "") {
+            headerLogoImg.src = s.topBannerImage.trim();
+            headerImageBox.style.display = "block";
+            headerTextBox.style.display = "none";
+        } else {
+            headerImageBox.style.display = "none";
+            headerTextBox.style.display = "block";
+        }
+
+        // النصوص
+        document.getElementById("siteTitle").textContent = s.title;
+        document.title = s.title;
+        document.getElementById("siteDesc").textContent = s.desc;
+        document.getElementById("formHeading").textContent = s.formHeading;
+        document.getElementById("submitBtnText").textContent = s.submitBtnText;
+        document.getElementById("siteFooter").textContent = s.footerText;
+        document.getElementById("displaySenderNumber").textContent = s.officeWhatsapp;
+
+        // تعبئة حقول لوحة التحكم
+        document.getElementById("editTopBannerUrl").value = s.topBannerImage.startsWith("data:") ? "" : s.topBannerImage;
+        document.getElementById("editLogoHeight").value = s.logoHeight;
+        document.getElementById("logoHeightVal").textContent = s.logoHeight + "px";
+        document.getElementById("editHeaderBgColor").value = s.headerBgColor;
+        document.getElementById("editSiteTitle").value = s.title;
+        document.getElementById("editSiteDesc").value = s.desc;
+        document.getElementById("editFormHeading").value = s.formHeading;
+        document.getElementById("editSubmitBtnText").value = s.submitBtnText;
+        document.getElementById("editSuccessAlert").value = s.successAlert;
+        document.getElementById("editFooterText").value = s.footerText;
+        document.getElementById("editPrimaryColor").value = s.primaryColor;
+        document.getElementById("editSecondaryColor").value = s.secondaryColor;
+        document.getElementById("editBgColor").value = s.bgColor;
+        document.getElementById("editCardBgColor").value = s.cardBgColor;
+        document.getElementById("editBgImageUrl").value = s.bgImageUrl;
+        document.getElementById("editFontFamily").value = s.fontFamily;
+        document.getElementById("editContainerWidth").value = s.containerWidth;
+        document.getElementById("widthVal").textContent = s.containerWidth + "px";
+        document.getElementById("editOfficeWhatsapp").value = s.officeWhatsapp;
+        document.getElementById("editWaGreeting").value = s.waGreeting;
+        document.getElementById("editWaSignature").value = s.waSignature;
+        document.getElementById("newAdminUser").value = s.adminUser;
+        document.getElementById("newAdminPass").value = s.adminPass;
+    }
+
+    // المعاينة المباشرة أثناء التعديل في لوحة التحكم
+    function livePreview() {
+        const bannerUrlInput = document.getElementById("editTopBannerUrl").value.trim();
+        if (bannerUrlInput !== "") {
+            currentSettings.topBannerImage = bannerUrlInput;
+        }
+        currentSettings.logoHeight = document.getElementById("editLogoHeight").value;
+        currentSettings.headerBgColor = document.getElementById("editHeaderBgColor").value;
+        currentSettings.title = document.getElementById("editSiteTitle").value;
+        currentSettings.desc = document.getElementById("editSiteDesc").value;
+        currentSettings.formHeading = document.getElementById("editFormHeading").value;
+        currentSettings.submitBtnText = document.getElementById("editSubmitBtnText").value;
+        currentSettings.footerText = document.getElementById("editFooterText").value;
+        currentSettings.primaryColor = document.getElementById("editPrimaryColor").value;
+        currentSettings.secondaryColor = document.getElementById("editSecondaryColor").value;
+        currentSettings.bgColor = document.getElementById("editBgColor").value;
+        currentSettings.cardBgColor = document.getElementById("editCardBgColor").value;
+        currentSettings.bgImageUrl = document.getElementById("editBgImageUrl").value;
+        currentSettings.fontFamily = document.getElementById("editFontFamily").value;
+        currentSettings.containerWidth = document.getElementById("editContainerWidth").value;
+
+        applySettingsToUI(currentSettings);
+    }
+
+    // رفع صورة الترويسة من الجهاز
+    function uploadTopBannerImage(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            currentSettings.topBannerImage = e.target.result;
+            document.getElementById("editTopBannerUrl").value = "";
+            applySettingsToUI(currentSettings);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function clearTopBannerImage() {
+        currentSettings.topBannerImage = "";
+        document.getElementById("editTopBannerUrl").value = "";
+        applySettingsToUI(currentSettings);
+    }
+
+    // جلب الإعدادات من Firebase
+    async function fetchCloudSettings() {
+        const badge = document.getElementById("cloudStatusBadge");
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/settings.json`);
+            if (res.ok) {
+                const data = await res.json();
+                if (data) {
+                    currentSettings = { ...defaultSettings, ...data };
+                    localStorage.setItem("shubaibi_settings", JSON.stringify(currentSettings));
+                    applySettingsToUI(currentSettings);
+                }
+                if (badge) {
+                    badge.textContent = "☁️ متصل بالسحابة بنجاح";
+                    badge.style.background = "#dcfce7";
+                    badge.style.color = "#166534";
+                }
+            }
+        } catch (err) {
+            console.error("خطأ في جلب الإعدادات:", err);
+            if (badge) {
+                badge.textContent = "⚠️ وضع عدم الاتصال (محلي)";
+                badge.style.background = "#fef3c7";
+                badge.style.color = "#92400e";
+            }
+        }
+    }
+
+    // حفظ ونشر الإعدادات إلى Firebase
+    async function saveSettingsToCloud() {
+        livePreview();
+        currentSettings.successAlert = document.getElementById("editSuccessAlert").value;
+        currentSettings.officeWhatsapp = document.getElementById("editOfficeWhatsapp").value;
+        currentSettings.waGreeting = document.getElementById("editWaGreeting").value;
+        currentSettings.waSignature = document.getElementById("editWaSignature").value;
+
+        localStorage.setItem("shubaibi_settings", JSON.stringify(currentSettings));
+
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/settings.json`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(currentSettings)
+            });
+            if (res.ok) {
+                alert("✅ تم حفظ ونشر جميع التعديلات للزوار بنجاح!");
+            } else {
+                alert("⚠️ تم الحفظ محلياً، تعذر الوصول للسحابة.");
+            }
+        } catch (err) {
+            alert("⚠️ حدث خطأ أثناء الحفظ السحابي.");
+        }
+    }
+
+    function resetDefaultSettings() {
+        if (!confirm("هل أنت متأكد من استعادة جميع الألوان والنصوص إلى الوضع الافتراضي؟")) return;
+        currentSettings = { ...defaultSettings };
+        applySettingsToUI(currentSettings);
+        saveSettingsToCloud();
+    }
+
+    function updateAdminCredentials() {
+        const user = document.getElementById("newAdminUser").value.trim();
+        const pass = document.getElementById("newAdminPass").value.trim();
+        if (!user || !pass) return alert("يرجى إدخال اسم المستخدم وكلمة المرور.");
+        currentSettings.adminUser = user;
+        currentSettings.adminPass = pass;
+        saveSettingsToCloud();
+    }
+
+    // إرسال استشارة جديدة من العميل
+    async function submitConsultation(event) {
+        event.preventDefault();
+        const btn = document.getElementById("submitBtnText");
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "جاري الإرسال...";
+
+        const newEntry = {
+            name: document.getElementById("clientName").value.trim(),
+            phone: document.getElementById("clientPhone").value.trim(),
+            topic: document.getElementById("clientTopic").value.trim(),
+            date: new Date().toLocaleString("ar-SA", { dateStyle: "medium", timeStyle: "short" }),
+            timestamp: Date.now(),
+            status: "قيد المراجعة",
+            adminNote: ""
         };
 
-        let adminCreds = { username: "1091526747", password: "1091526747" };
-        let siteSettings = { ...defaultSettings };
-        let consultationsList = [];
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/consultations.json`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newEntry)
+            });
 
-        async function loadCloudData() {
-            try {
-                const res = await fetch(`${FIREBASE_DB_URL}/mks_data.json`);
-                if (!res.ok) {
-                    throw new Error("تأكد من تفعيل قواعد القراءة والكتابة في Firebase");
-                }
-                const data = await res.json();
-
-                if (data) {
-                    if (data.settings) {
-                        siteSettings = { ...defaultSettings, ...data.settings };
-                    }
-                    if (data.adminCreds) {
-                        adminCreds = data.adminCreds;
-                    }
-                    if (data.consultations) {
-                        consultationsList = Object.keys(data.consultations).map(key => ({
-                            ...data.consultations[key],
-                            _key: key
-                        })).reverse();
-                    } else {
-                        consultationsList = [];
-                    }
-                }
-                applySettingsToPage(siteSettings);
-                renderConsultationsTable();
-                const badge = document.getElementById('cloudStatusBadge');
-                if (badge) badge.innerText = "☁️ متصل بالسحابة بنجاح (المعلومات موحدة لجميع الأجهزة)";
-            } catch (err) {
-                console.error("خطأ في الاتصال بالسحابة:", err);
-                const badge = document.getElementById('cloudStatusBadge');
-                if (badge) badge.innerText = "⚠️ تعذر الاتصال: تأكد أن Rules في Firebase هي true";
-            }
-        }
-
-        function applySettingsToPage(settings) {
-            const textBox = document.getElementById('headerTextBox');
-            const imageBox = document.getElementById('headerImageBox');
-            const logoImg = document.getElementById('headerLogoImg');
-
-            if (settings.topBannerImage && settings.topBannerImage.trim() !== "") {
-                logoImg.src = settings.topBannerImage;
-                imageBox.style.display = "block";
-                textBox.style.display = "none";
+            if (res.ok) {
+                const msgBox = document.getElementById("successMsg");
+                msgBox.textContent = currentSettings.successAlert;
+                msgBox.style.display = "block";
+                event.target.reset();
+                setTimeout(() => { msgBox.style.display = "none"; }, 7000);
             } else {
-                logoImg.src = "";
-                imageBox.style.display = "none";
-                textBox.style.display = "block";
+                alert("حدث خطأ أثناء إرسال الاستشارة، يرجى المحاولة مرة أخرى.");
             }
-
-            document.title = settings.title;
-            document.getElementById('siteTitle').innerText = settings.title;
-            document.getElementById('siteDesc').innerText = settings.desc;
-            document.getElementById('formHeading').innerText = settings.formHeading;
-            document.getElementById('submitBtnText').innerText = settings.submitBtnText;
-            document.getElementById('siteFooter').innerText = settings.footerText;
-
-            const root = document.documentElement.style;
-            root.setProperty('--primary', settings.primaryColor);
-            root.setProperty('--secondary', settings.secondaryColor);
-            root.setProperty('--header-bg', settings.headerBgColor || settings.primaryColor);
-            root.setProperty('--bg-color', settings.bgColor);
-            root.setProperty('--card-bg', settings.cardBgColor);
-            root.setProperty('--font-family', settings.fontFamily);
-            root.setProperty('--logo-height', settings.logoHeight + 'px');
-            root.setProperty('--container-width', settings.containerWidth + 'px');
-
-            const wrapper = document.getElementById('pageWrapper');
-            if (settings.bgImage) {
-                document.body.style.backgroundImage = `url('${settings.bgImage}')`;
-                wrapper.style.backgroundColor = `rgba(244, 246, 249, 0.88)`;
-            } else {
-                document.body.style.backgroundImage = 'none';
-                wrapper.style.backgroundColor = settings.bgColor;
-            }
+        } catch (err) {
+            alert("تعذر الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = originalText;
         }
+    }
 
-        function populateAdminInputs() {
-            const topImg = siteSettings.topBannerImage || "";
-            document.getElementById('editTopBannerUrl').value = topImg.startsWith('data:') ? '' : topImg;
-            document.getElementById('editLogoHeight').value = siteSettings.logoHeight;
-            document.getElementById('logoHeightVal').innerText = siteSettings.logoHeight + 'px';
-            document.getElementById('editHeaderBgColor').value = siteSettings.headerBgColor;
+    // تسجيل دخول الأدمن
+    function loginAdmin(event) {
+        event.preventDefault();
+        const user = document.getElementById("adminUsernameInput").value.trim();
+        const pass = document.getElementById("adminPasswordInput").value.trim();
 
-            document.getElementById('editSiteTitle').value = siteSettings.title;
-            document.getElementById('editSiteDesc').value = siteSettings.desc;
-            document.getElementById('editFormHeading').value = siteSettings.formHeading;
-            document.getElementById('editSubmitBtnText').value = siteSettings.submitBtnText;
-            document.getElementById('editSuccessAlert').value = siteSettings.successAlert;
-            document.getElementById('editFooterText').value = siteSettings.footerText;
-
-            document.getElementById('editPrimaryColor').value = siteSettings.primaryColor;
-            document.getElementById('editSecondaryColor').value = siteSettings.secondaryColor;
-            document.getElementById('editBgColor').value = siteSettings.bgColor;
-            document.getElementById('editCardBgColor').value = siteSettings.cardBgColor;
-            document.getElementById('editBgImageUrl').value = siteSettings.bgImage;
-            document.getElementById('editFontFamily').value = siteSettings.fontFamily;
-            document.getElementById('editContainerWidth').value = siteSettings.containerWidth;
-            document.getElementById('widthVal').innerText = siteSettings.containerWidth + 'px';
-
-            document.getElementById('editOfficeWhatsapp').value = siteSettings.officeWhatsapp;
-            document.getElementById('editWaGreeting').value = siteSettings.waGreeting;
-            document.getElementById('editWaSignature').value = siteSettings.waSignature;
-            document.getElementById('displaySenderNumber').innerText = siteSettings.officeWhatsapp;
-
-            document.getElementById('newAdminUser').value = adminCreds.username;
-            document.getElementById('newAdminPass').value = adminCreds.password;
+        if (user === currentSettings.adminUser && pass === currentSettings.adminPass) {
+            sessionStorage.setItem("shubaibi_admin_logged", "true");
+            openAdminDashboard();
+        } else {
+            alert("❌ اسم المستخدم أو كلمة المرور غير صحيحة!");
         }
+    }
 
-        function livePreview() {
-            const bannerUrlInput = document.getElementById('editTopBannerUrl').value.trim();
-            const currentBanner = bannerUrlInput ? bannerUrlInput : (siteSettings.topBannerImage || "");
-
-            const temp = {
-                topBannerImage: currentBanner,
-                logoHeight: document.getElementById('editLogoHeight').value,
-                headerBgColor: document.getElementById('editHeaderBgColor').value,
-                title: document.getElementById('editSiteTitle').value,
-                desc: document.getElementById('editSiteDesc').value,
-                formHeading: document.getElementById('editFormHeading').value,
-                submitBtnText: document.getElementById('editSubmitBtnText').value,
-                successAlert: document.getElementById('editSuccessAlert').value,
-                footerText: document.getElementById('editFooterText').value,
-                primaryColor: document.getElementById('editPrimaryColor').value,
-                secondaryColor: document.getElementById('editSecondaryColor').value,
-                bgColor: document.getElementById('editBgColor').value,
-                cardBgColor: document.getElementById('editCardBgColor').value,
-                bgImage: document.getElementById('editBgImageUrl').value.trim(),
-                fontFamily: document.getElementById('editFontFamily').value,
-                containerWidth: document.getElementById('editContainerWidth').value,
-                officeWhatsapp: document.getElementById('editOfficeWhatsapp').value.trim() || "+966567399387",
-                waGreeting: document.getElementById('editWaGreeting').value,
-                waSignature: document.getElementById('editWaSignature').value
-            };
-
-            document.getElementById('logoHeightVal').innerText = temp.logoHeight + 'px';
-            document.getElementById('widthVal').innerText = temp.containerWidth + 'px';
-            applySettingsToPage(temp);
-            return temp;
-        }
-
-        async function saveSettingsToCloud() {
-            siteSettings = livePreview();
-            try {
-                const res = await fetch(`${FIREBASE_DB_URL}/mks_data/settings.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(siteSettings)
-                });
-                if (res.ok) {
-                    alert('✅ تم نشر التعديلات والصورة العلوية بنجاح! ستظهر الآن لجميع الأجهزة التي تفتح الرابط.');
-                } else {
-                    alert('⚠️ لم يتم الحفظ! تأكد من فتح تبويب Rules في Firebase وجعل القراءة والكتابة true.');
-                }
-            } catch (err) {
-                alert('❌ حدث خطأ في الاتصال بالإنترنت أو Firebase.');
-            }
-        }
-
-        function uploadTopBannerImage(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxWidth = 1000;
-                    const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                    siteSettings.topBannerImage = canvas.toDataURL('image/webp', 0.82);
-                    document.getElementById('editTopBannerUrl').value = '';
-                    applySettingsToPage(siteSettings);
-                    saveSettingsToCloud();
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearTopBannerImage() {
-            siteSettings.topBannerImage = '';
-            document.getElementById('editTopBannerUrl').value = '';
-            applySettingsToPage(siteSettings);
-            saveSettingsToCloud();
-        }
-
-        async function resetDefaultSettings() {
-            if (confirm('هل تريد استعادة جميع الإعدادات الافتراضية؟')) {
-                siteSettings = { ...defaultSettings };
-                applySettingsToPage(siteSettings);
-                populateAdminInputs();
-                await saveSettingsToCloud();
-            }
-        }
-
+    function openAdminDashboard() {
+        document.getElementById("mainTabs").style.display = "none";
+        document.getElementById("clientSection").style.display = "none";
+        document.getElementById("adminLoginSection").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
         loadCloudData();
+    }
 
-        function showSection(sectionId, btn) {
-            document.getElementById('clientSection').style.display = 'none';
-            document.getElementById('adminLoginSection').style.display = 'none';
-            document.getElementById('adminDashboard').style.display = 'none';
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            document.getElementById(sectionId).style.display = 'block';
+    function logoutAdmin() {
+        sessionStorage.removeItem("shubaibi_admin_logged");
+        document.getElementById("mainTabs").style.display = "flex";
+        showSection("clientSection", document.querySelector(".tab-btn"));
+    }
+
+    // جلب قائمة الاستشارات في لوحة التحكم
+    async function loadCloudData() {
+        const tbody = document.getElementById("consultationsTableBody");
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">⏳ جاري تحديث القائمة...</td></tr>`;
+
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/consultations.json`);
+            const data = await res.json();
+            consultationsData = data || {};
+            renderConsultationsTable();
+        } catch (err) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:red;">❌ تعذر تحميل البيانات من السحابة.</td></tr>`;
+        }
+    }
+
+    function renderConsultationsTable() {
+        const tbody = document.getElementById("consultationsTableBody");
+        const keys = Object.keys(consultationsData).reverse();
+        document.getElementById("totalCount").textContent = keys.length;
+
+        if (keys.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:25px;">لا توجد استشارات واردة حتى الآن.</td></tr>`;
+            return;
         }
 
-        async function submitConsultation(e) {
-            e.preventDefault();
-            const name = document.getElementById('clientName').value.trim();
-            const phone = document.getElementById('clientPhone').value.trim();
-            const topic = document.getElementById('clientTopic').value.trim();
-            const now = new Date();
-            const dateStr = now.toLocaleDateString('ar-SA') + ' - ' + now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+        tbody.innerHTML = keys.map((key, index) => {
+            const item = consultationsData[key];
+            const isDone = item.status === "تم الرد والتواصل";
+            const badgeClass = isDone ? "badge-done" : "badge-new";
 
-            const newEntry = { name, phone, topic, date: dateStr, status: 'قيد المراجعة', note: '', waSent: false };
+            return `
+                <tr>
+                    <td><strong>${keys.length - index}</strong></td>
+                    <td><strong>${escapeHtml(item.name)}</strong></td>
+                    <td dir="ltr" style="text-align:right;">${escapeHtml(item.phone)}</td>
+                    <td style="max-width:260px; white-space:pre-wrap;">${escapeHtml(item.topic)}</td>
+                    <td style="font-size:0.88em; color:#64748b;">${escapeHtml(item.date || "")}</td>
+                    <td>
+                        <span class="badge ${badgeClass}">${escapeHtml(item.status)}</span>
+                        ${item.adminNote ? `<div style="margin-top:6px; font-size:0.88em; background:#f1f5f9; padding:6px; border-radius:6px;"><strong>الرد:</strong> ${escapeHtml(item.adminNote)}</div>` : ""}
+                    </td>
+                    <td style="white-space:nowrap;">
+                        <button class="btn btn-sm btn-edit" onclick="openReplyModal('${key}')">💬 رد / واتساب</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteConsultation('${key}')">🗑️</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
 
-            try {
-                const res = await fetch(`${FIREBASE_DB_URL}/mks_data/consultations.json`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(newEntry)
-                });
-                if (!res.ok) {
-                    alert('⚠️ تعذر إرسال الاستشارة! تأكد من تفعيل صلاحيات الكتابة (Rules) في Firebase.');
-                    return;
+    // فتح نافذة الرد
+    function openReplyModal(key) {
+        const item = consultationsData[key];
+        if (!item) return;
+
+        document.getElementById("editKey").value = key;
+        document.getElementById("editClientName").value = item.name || "";
+        document.getElementById("editClientPhone").value = item.phone || "";
+        document.getElementById("editClientTopic").value = item.topic || "";
+        document.getElementById("editStatus").value = item.status || "قيد المراجعة";
+        document.getElementById("editAdminNote").value = item.adminNote || "";
+        document.getElementById("editModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("editModal").style.display = "none";
+    }
+
+    // تنسيق رقم الجوال للواتساب الدولي (السعودية افتراضياً)
+    function formatWhatsAppPhone(phone) {
+        let cleaned = phone.replace(/\D/g, "");
+        if (cleaned.startsWith("05") && cleaned.length === 10) {
+            cleaned = "966" + cleaned.substring(1);
+        } else if (cleaned.startsWith("5") && cleaned.length === 9) {
+            cleaned = "966" + cleaned;
+        } else if (cleaned.startsWith("00")) {
+            cleaned = cleaned.substring(2);
+        }
+        return cleaned;
+    }
+
+    // حفظ الرد وفتح الواتساب
+    async function saveAndSendWhatsApp() {
+        const key = document.getElementById("editKey").value;
+        const name = document.getElementById("editClientName").value.trim();
+        const phone = document.getElementById("editClientPhone").value.trim();
+        const topic = document.getElementById("editClientTopic").value.trim();
+        const status = document.getElementById("editStatus").value;
+        const adminNote = document.getElementById("editAdminNote").value.trim();
+        const sendWa = document.getElementById("sendWaCheckbox").checked;
+
+        const updatedData = {
+            ...consultationsData[key],
+            name,
+            phone,
+            topic,
+            status: adminNote && status === "قيد المراجعة" ? "تم الرد والتواصل" : status,
+            adminNote
+        };
+
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/consultations/${key}.json`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(updatedData)
+            });
+
+            if (res.ok) {
+                consultationsData[key] = updatedData;
+                renderConsultationsTable();
+                closeModal();
+
+                if (sendWa) {
+                    const formattedPhone = formatWhatsAppPhone(phone);
+                    const greeting = currentSettings.waGreeting.replace("{name}", name);
+                    const fullMessage = `${greeting}\n"${topic}"\n\n*الرد القانوني:*\n${adminNote || "تم استلام طلبكم وجاري العمل عليه."}\n\n${currentSettings.waSignature}`;
+                    const waUrl = `https://wa.me{formattedPhone}?text=${encodeURIComponent(fullMessage)}`;
+                    window.open(waUrl, "_blank");
                 }
-                await loadCloudData();
-                e.target.reset();
-                const msg = document.getElementById('successMsg');
-                msg.innerText = siteSettings.successAlert;
-                msg.style.display = 'block';
-                setTimeout(() => { msg.style.display = 'none'; }, 5000);
-            } catch (err) {
-                alert('❌ تعذر الاتصال بالخادم، تأكد من اتصال الإنترنت.');
-            }
-        }
-
-        function loginAdmin(e) {
-            e.preventDefault();
-            const user = document.getElementById('adminUsernameInput').value.trim();
-            const pass = document.getElementById('adminPasswordInput').value.trim();
-            if (user === adminCreds.username && pass === adminCreds.password) {
-                document.getElementById('adminUsernameInput').value = '';
-                document.getElementById('adminPasswordInput').value = '';
-                document.getElementById('mainTabs').style.display = 'none';
-                showSection('adminDashboard', null);
-                populateAdminInputs();
-                loadCloudData();
             } else {
-                alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة!');
+                alert("حدث خطأ أثناء حفظ البيانات.");
             }
+        } catch (err) {
+            alert("تعذر الاتصال بالسحابة.");
         }
+    }
 
-        async function updateAdminCredentials() {
-            const newUser = document.getElementById('newAdminUser').value.trim();
-            const newPass = document.getElementById('newAdminPass').value.trim();
-            if (!newUser || !newPass) return alert('⚠️ يرجى عدم ترك الحقول فارغة.');
-            adminCreds = { username: newUser, password: newPass };
-
-            await fetch(`${FIREBASE_DB_URL}/mks_data/adminCreds.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(adminCreds)
+    // حذف استشارة
+    async function deleteConsultation(key) {
+        if (!confirm("هل أنت متأكد من حذف هذه الاستشارة نهائياً؟")) return;
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/consultations/${key}.json`, {
+                method: "DELETE"
             });
-            alert('✅ تم تحديث بيانات دخول الأدمن على السحابة بنجاح!');
-        }
-
-        function logoutAdmin() {
-            document.getElementById('mainTabs').style.display = 'flex';
-            showSection('clientSection', document.querySelector('.tab-btn'));
-        }
-
-        function formatPhoneForWhatsApp(phone) {
-            let cleaned = phone.replace(/\D/g, '');
-            if (cleaned.startsWith('00')) cleaned = cleaned.substring(2);
-            else if (cleaned.startsWith('05')) cleaned = '966' + cleaned.substring(1);
-            else if (cleaned.startsWith('5') && cleaned.length === 9) cleaned = '966' + cleaned;
-            return cleaned;
-        }
-
-        function buildWhatsAppMessage(clientName, topic, replyText) {
-            const senderNo = siteSettings.officeWhatsapp || "+966567399387";
-            return `${siteSettings.waGreeting} *${clientName}*،\nتم الرد على استشارتك من قِبل *مكتب محمد الشبيبي للاستشارات القانونية* (${senderNo}):\n\n📌 *موضوع الاستشارة:*\n"${topic}"\n\n⚖️ *الرد القانوني:*\n${replyText}\n\n${siteSettings.waSignature}`;
-        }
-
-        function getWhatsAppLink(phone, message) {
-            return `https://whatsapp.com{formatPhoneForWhatsApp(phone)}&text=${encodeURIComponent(message)}`;
-        }
-
-        function renderConsultationsTable() {
-            const tbody = document.getElementById('consultationsTableBody');
-            document.getElementById('totalCount').innerText = consultationsList.length;
-            tbody.innerHTML = '';
-
-            if (consultationsList.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:#777;">لا توجد استشارات مسجلة حتى الآن.</td></tr>';
-                return;
+            if (res.ok) {
+                delete consultationsData[key];
+                renderConsultationsTable();
             }
-
-            consultationsList.forEach((item, index) => {
-                const badgeClass = item.status === 'تم الرد والتواصل' ? 'badge-done' : 'badge-new';
-                const noteText = item.note ? `<div style="margin-top:6px; font-size:0.85em; color:#1e293b; background:#f1f5f9; padding:6px; border-radius:6px;"><strong>الرد:</strong> ${item.note}</div>` : '';
-                const waBadge = item.waSent ? `<div style="margin-top:4px; font-size:0.8em; color:#128C7E; font-weight:700;">✔️ تم الإرسال عبر واتساب</div>` : '';
-                const waUrl = getWhatsAppLink(item.phone, buildWhatsAppMessage(item.name, item.topic, item.note || 'نود إفادتكم بخصوص استشارتكم القانونية...'));
-
-                tbody.innerHTML += `
-                    <tr>
-                        <td>${index + 1}</td>
-                        <td><strong>${item.name}</strong></td>
-                        <td dir="ltr" style="text-align:right;">${item.phone}</td>
-                        <td style="max-width: 260px; white-space: pre-wrap;">${item.topic}</td>
-                        <td style="font-size: 0.85em;">${item.date}</td>
-                        <td><span class="badge ${badgeClass}">${item.status}</span>${waBadge}${noteText}</td>
-                        <td>
-                            <button class="btn btn-sm btn-edit" onclick="openEditModal('${item._key}')">💬 رد / تعديل</button>
-                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-wa" onclick="markWaSent('${item._key}')">📱 واتساب</a>
-                            <button class="btn btn-sm btn-danger" onclick="deleteConsultation('${item._key}')">🗑️ حذف</button>
-                        </td>
-                    </tr>
-                `;
-            });
+        } catch (err) {
+            alert("تعذر حذف الاستشارة.");
         }
+    }
 
-        async function markWaSent(key) {
-            await fetch(`${FIREBASE_DB_URL}/mks_data/consultations/${key}.json`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ waSent: true })
-            });
-            await loadCloudData();
-        }
+    // حماية النصوص من حقن الأكواد (XSS)
+    function escapeHtml(text) {
+        if (!text) return "";
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+</script>
 
-        function openEditModal(key) {
-            const item = consultationsList.find(c => String(c._key) === String(key));
-            if (!item) return;
-            document.getElementById('editKey').value = key;
-            document.getElementById('editClientName').value = item.name;
-            document.getElementById('editClientPhone').value = item.phone;
-            document.getElementById('editClientTopic').value = item.topic;
-            document.getElementById('editStatus').value = item.status === 'قيد المراجعة' ? 'تم الرد والتواصل' : item.status;
-            document.getElementById('editAdminNote').value = item.note || '';
-            document.getElementById('displaySenderNumber').innerText = siteSettings.officeWhatsapp;
-            document.getElementById('sendWaCheckbox').checked = true;
-            document.getElementById('editModal').style.display = 'flex';
-        }
-
-        function closeModal() { document.getElementById('editModal').style.display = 'none'; }
-
-        async function saveAndSendWhatsApp() {
-            const key = document.getElementById('editKey').value;
-            const clientName = document.getElementById('editClientName').value.trim();
-            const clientPhone = document.getElementById('editClientPhone').value.trim();
-            const clientTopic = document.getElementById('editClientTopic').value.trim();
-            const status = document.getElementById('editStatus').value;
-            const replyNote = document.getElementById('editAdminNote').value.trim();
-            const shouldSendWa = document.getElementById('sendWaCheckbox').checked;
-
-            if (shouldSendWa && !replyNote) return alert('⚠️ يرجى كتابة نص الرد القانوني أولاً.');
-
-            const updatedFields = {
-                name: clientName,
-                phone: clientPhone,
-                topic: clientTopic,
-                status: status,
-                note: replyNote,
-                waSent: shouldSendWa ? true : false
-            };
-
-            await fetch(`${FIREBASE_DB_URL}/mks_data/consultations/${key}.json`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(updatedFields)
-            });
-            await loadCloudData();
-
-            if (shouldSendWa) {
-                window.open(getWhatsAppLink(clientPhone, buildWhatsAppMessage(clientName, clientTopic, replyNote)), '_blank');
-            }
-
-            closeModal();
-        }
-
-        async function deleteConsultation(key) {
-            if (confirm('هل أنت متأكد من حذف هذه الاستشارة نهائياً من السحابة؟')) {
-                await fetch(`${FIREBASE_DB_URL}/mks_data/consultations/${key}.json`, { method: 'DELETE' });
-                await loadCloudData();
-            }
-        }
-    </script>
 </body>
 </html>
